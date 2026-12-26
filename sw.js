@@ -1,4 +1,4 @@
-const CACHE_NAME = "turkish-mastery-v1";
+const CACHE_NAME = "turkish-mastery-v7";
 const ASSETS = [
   "./",
   "./index.html",
