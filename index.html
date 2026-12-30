@@ -1087,6 +1087,82 @@
         </div>
       </section>
 
+      <!-- v15: LISTENING COMPREHENSION QUIZ (12 Istanbul Audio Clips) -->
+      <section id="view-listencomp" class="hidden h-full flex flex-col px-4 py-1.5 gap-2.5 overflow-y-auto no-scrollbar pb-4">
+        <div class="flex items-center justify-between gap-2 shrink-0">
+          <button data-go="home" type="button" class="home-tile w-8 h-8 rounded-full bg-white border border-[#e6e3da] text-xs font-extrabold flex items-center justify-center shrink-0">←</button>
+          <div class="flex-1">
+            <h2 class="text-base font-extrabold text-[#232433] leading-tight">🎧 Listening Comprehension</h2>
+            <p class="text-[10px] font-semibold text-slate-500">Hear real Turkish first · transcript unlocks after you answer</p>
+          </div>
+          <span id="lc-progress-pill" class="px-2.5 py-1 rounded-full bg-[#eef6ef] text-[#2e6b53] text-[10px] font-extrabold">1 / 12</span>
+        </div>
+
+        <div class="matte-mint rounded-3xl p-4 space-y-3 border border-[#99d0be]/60">
+          <div class="flex items-center justify-between">
+            <span id="lc-scene-badge" class="px-2.5 py-0.5 rounded-full bg-white/85 text-[#232433] text-[10px] font-extrabold">☕ Café</span>
+            <span id="lc-level-badge" class="px-2 py-0.5 rounded-full bg-white/75 text-slate-600 text-[10px] font-extrabold">A2</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="lc-play-btn" type="button" class="flex-1 py-3 rounded-2xl bg-[#3b3c53] text-white text-xs font-extrabold active:scale-95 transition">🔊 Play Audio Clip</button>
+            <button id="lc-slow-btn" type="button" class="px-3.5 py-3 rounded-2xl bg-white/95 border border-[#e6e3da] text-[#232433] text-xs font-extrabold active:scale-95 transition">🐢 0.7x</button>
+          </div>
+          <div id="lc-question" class="text-sm font-extrabold text-[#232433] leading-snug pt-1"></div>
+        </div>
+
+        <div id="lc-options" class="space-y-2"></div>
+
+        <div id="lc-transcript-card" class="hidden bg-white/95 border border-[#e6e3da] rounded-3xl p-3.5 space-y-2">
+          <div id="lc-result-banner" class="text-xs font-extrabold"></div>
+          <div class="p-2.5 rounded-2xl bg-[#fcfbf5] border border-[#e6e3da] space-y-1">
+            <div class="text-[10px] font-extrabold uppercase text-slate-400">Turkish Transcript (tap any word to translate)</div>
+            <p id="lc-tr-text" class="text-xs font-bold text-[#232433] leading-relaxed"></p>
+            <p id="lc-en-text" class="text-[11px] text-slate-500 leading-relaxed"></p>
+          </div>
+          <button id="lc-next-btn" type="button" class="w-full py-2.5 rounded-2xl bg-[#5b34cd] text-white text-xs font-extrabold active:scale-95 transition">Next Clip →</button>
+        </div>
+      </section>
+
+      <!-- v15: VOWEL HARMONY & LIVE SUFFIX PLAYGROUND -->
+      <section id="view-harmony" class="hidden h-full flex flex-col px-4 py-1.5 gap-2.5 overflow-y-auto no-scrollbar pb-4">
+        <div class="flex items-center justify-between gap-2 shrink-0">
+          <button data-go="home" type="button" class="home-tile w-8 h-8 rounded-full bg-white border border-[#e6e3da] text-xs font-extrabold flex items-center justify-center shrink-0">←</button>
+          <div class="flex-1">
+            <h2 class="text-base font-extrabold text-[#232433] leading-tight">🔥 Vowel Harmony Lab</h2>
+            <p class="text-[10px] font-semibold text-slate-500">Type any Turkish noun · instant 8-suffix conjugation + audio</p>
+          </div>
+        </div>
+
+        <div class="bg-white/95 border border-[#e6e3da] rounded-3xl p-3.5 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <input id="hm-input" type="text" value="ev" placeholder="Type a Turkish noun (e.g. kitap, sokak, iş)…" class="flex-1 px-3 py-2 rounded-xl bg-[#fcfbf5] border border-[#d5d2e9] text-sm font-extrabold text-[#232433] focus:outline-none focus:border-[#5b34cd]" />
+            <button id="hm-go-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#5b34cd] text-white text-xs font-extrabold active:scale-95 transition">Build</button>
+          </div>
+          <div id="hm-presets" class="flex flex-wrap gap-1.5"></div>
+          <div id="hm-rule-summary" class="text-[11px] font-semibold text-[#5b34cd] bg-[#f4eff9] px-3 py-2 rounded-2xl"></div>
+        </div>
+
+        <div id="hm-results-grid" class="grid grid-cols-1 gap-2"></div>
+      </section>
+
+      <!-- v15: 5-MINUTE GUIDED DAILY SPRINT -->
+      <section id="view-sprint" class="hidden h-full flex flex-col px-4 py-1.5 gap-2.5 overflow-y-auto no-scrollbar pb-4">
+        <div class="flex items-center justify-between gap-2 shrink-0">
+          <button data-go="home" type="button" class="home-tile w-8 h-8 rounded-full bg-white border border-[#e6e3da] text-xs font-extrabold flex items-center justify-center shrink-0">←</button>
+          <div class="flex-1">
+            <h2 class="text-base font-extrabold text-[#232433] leading-tight">⚡ 5-Min Daily Sprint</h2>
+            <p class="text-[10px] font-semibold text-slate-500">4 bite-sized steps · Cards → Quiz → Listen → Build</p>
+          </div>
+          <span id="sp-step-pill" class="px-2.5 py-1 rounded-full bg-[#3b3c53] text-[#f3d285] text-[10px] font-extrabold">Step 1 / 4</span>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-[#e6e3da] overflow-hidden shrink-0">
+          <div id="sp-progress-bar" class="h-full bg-[#5b34cd] transition-all duration-300" style="width: 25%;"></div>
+        </div>
+
+        <div id="sp-stage-box" class="bg-white/95 border border-[#e6e3da] rounded-3xl p-4 space-y-3"></div>
+      </section>
+
       <!-- 5. SMART SENTENCE BUILDER (Strict Time ↔ Tense Grammar Guard!) -->
       <section id="view-build" class="hidden h-full flex flex-col px-4 py-1.5 gap-2.5 overflow-y-auto no-scrollbar pb-3">
         <div class="flex items-center justify-between shrink-0">
@@ -1384,6 +1460,12 @@
           <button id="ql-placement-btn" type="button" class="matte-lilac rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">🎯</div><div class="text-xs font-extrabold text-[#232433] mt-1">Level Placement</div><div class="text-[10px] text-slate-500">2-min CEFR check</div></button>
           <button id="ql-numbers-btn" type="button" class="matte-card rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">₺</div><div class="text-xs font-extrabold text-[#232433] mt-1">Numbers &amp; Time</div><div class="text-[10px] text-slate-500">Prices, clocks &amp; dates</div></button>
           <button id="ql-realworld-btn" type="button" class="matte-mint rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">🏙️</div><div class="text-xs font-extrabold text-[#232433] mt-1">Real-World Reads</div><div class="text-[10px] text-slate-500">Menus, SMS &amp; signs</div></button>
+          <button id="ql-sprint-btn" type="button" class="col-span-2 bg-[#3b3c53] text-white rounded-2xl p-3 text-left flex items-center justify-between active:scale-95 transition shadow-sm">
+            <div class="flex items-center gap-2.5"><span class="text-base">⚡</span><div><div class="text-xs font-extrabold">5-Min Daily Sprint</div><div class="text-[10px] text-white/75">Guided 4-step workout: Cards → Quiz → Listen → Build (+50 XP)</div></div></div>
+            <span class="text-xs font-extrabold text-[#f3d285]">Start →</span>
+          </button>
+          <button id="ql-listencomp-btn" type="button" class="matte-mint rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">🎧</div><div class="text-xs font-extrabold text-[#232433] mt-1">Listening Quiz</div><div class="text-[10px] text-slate-500">12 Istanbul audio clips</div></button>
+          <button id="ql-harmony-btn" type="button" class="matte-amber rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">🔥</div><div class="text-xs font-extrabold text-[#232433] mt-1">Harmony Lab</div><div class="text-[10px] text-slate-500">Live 8-suffix builder</div></button>
           <button id="ql-sentences-btn" type="button" class="col-span-2 matte-cream border border-[#e6e3da] rounded-2xl p-3 text-left flex items-center justify-between active:scale-95 transition">
             <div class="flex items-center gap-2.5"><span class="text-base">✍️</span><div><div class="text-xs font-extrabold text-[#232433]">Sentence Builder Studio</div><div class="text-[10px] text-slate-500">20 real-life prompts · tap tiles or type Turkish</div></div></div>
             <span class="text-xs font-extrabold text-[#5b34cd]">Go →</span>
@@ -2564,14 +2646,14 @@
     function switchTab(tab) {
       if (tab !== "speak") { stopMic("Tap mic below"); stopRec(); stopShadowing(); }
       playSfx("tap");
-      ["home", "daily", "practice", "speak", "favorites", "roleplay", "mistakes", "stats", "blitz", "roadmap", "placement", "numbers", "realworld", "commute", "sentences", "build", "stories", "grammar", "native", "library"].forEach(k => {
+      ["home", "daily", "practice", "speak", "favorites", "roleplay", "mistakes", "stats", "blitz", "roadmap", "placement", "numbers", "realworld", "commute", "sentences", "listencomp", "harmony", "sprint", "build", "stories", "grammar", "native", "library"].forEach(k => {
         const v = document.getElementById(`view-${k}`);
         if (!v) return;
         if (k === tab) {
           v.classList.remove("hidden"); v.classList.remove("view-in"); void v.offsetWidth; v.classList.add("view-in");
         } else v.classList.add("hidden");
       });
-      const navKey = ["daily", "practice", "speak", "favorites", "roleplay", "mistakes", "stats", "blitz", "roadmap", "placement", "numbers", "realworld", "commute", "sentences", "build"].includes(tab) ? "home" : tab;
+      const navKey = ["daily", "practice", "speak", "favorites", "roleplay", "mistakes", "stats", "blitz", "roadmap", "placement", "numbers", "realworld", "commute", "sentences", "listencomp", "harmony", "sprint", "build"].includes(tab) ? "home" : tab;
       document.querySelectorAll(".nav-tab").forEach(b => {
         const active = b.dataset.tab === navKey;
         b.className = active
@@ -5975,6 +6057,459 @@
       document.addEventListener("DOMContentLoaded", initV14);
     } else {
       initV14();
+    }
+
+  
+    // ==================================================================
+    // v15 ENGINE: +4 ROLEPLAYS (14 TOTAL), LISTENING COMPREHENSION QUIZ,
+    // LIVE VOWEL HARMONY & SUFFIX PLAYGROUND, 5-MIN GUIDED DAILY SPRINT
+    // ==================================================================
+    if (typeof ROLEPLAY_SCENARIOS !== "undefined") {
+      ROLEPLAY_SCENARIOS.push(
+        {
+          id: "doctor", emoji: "🏥", level: "B1", title: "Doctor / Clinic Visit", desc: "Describe symptoms, allergies & understand prescription",
+          speaker: "Doktor (Dr. Selin)",
+          turns: [
+            {
+              tr: "Hoş geldiniz, geçmiş olsun. Şikayetiniz nedir?", ph: "hosh gel-dee-NEEZ, gech-MEESH ol-sun. shee-kah-yeh-tee-NEEZ neh-deer?", en: "Welcome, get well soon. What is your complaint?",
+              opts: [
+                { tr: "İki gündür boğazım ağrıyor ve biraz ateşim var.", en: "My throat has hurt for two days and I have a slight fever.", quality: "best", fb: "Crystal clear! ⭐ 'İki gündür' (for two days) + 'boğazım ağrıyor' is natural medical Turkish." },
+                { tr: "Hasta hissediyorum, boğazım kötü.", en: "I feel sick, my throat is bad.", quality: "ok", fb: "Understood ✓ Adding 'ağrıyor' (hurts) makes it much more precise." },
+                { tr: "Bana ilaç ver hemen.", en: "Give me medicine right now.", quality: "bad", fb: "Too abrupt! Describe your symptoms politely first." }
+              ]
+            },
+            {
+              tr: "Anladım. Herhangi bir ilaca alerjiniz var mı?", ph: "ahn-lah-DUHM. her-hahn-gee beer ee-lah-jah ah-ler-jee-NEEZ var muh?", en: "I understand. Do you have an allergy to any medication?",
+              opts: [
+                { tr: "Hayır, bildiğim bir alerjim yok.", en: "No, I don't have any allergy that I know of.", quality: "best", fb: "Native phrasing! ⭐ 'Bildiğim bir alerjim yok' is exactly how locals answer." },
+                { tr: "Hayır, alerji yok.", en: "No, no allergy.", quality: "ok", fb: "Clear and quick ✓" },
+                { tr: "Bilmiyorum ama önemli değil.", en: "I don't know but it doesn't matter.", quality: "bad", fb: "Always answer clearly about allergies at a clinic!" }
+              ]
+            },
+            {
+              tr: "Reçetenizi yazdım. Bu antibiyotiği günde iki kez tok karnına alın.", ph: "reh-cheh-teh-nee-ZEE yahz-duhm. boo ahn-tee-bee-yo-tee-ee gün-deh ee-kee kez tok kahr-nuh-nah ah-luhn.", en: "I wrote your prescription. Take this antibiotic twice a day on a full stomach.",
+              opts: [
+                { tr: "Çok teşekkür ederim doktor hanım, yemekten sonra alacağım.", en: "Thank you very much doctor, I will take it after meals.", quality: "best", fb: "Spot on! ⭐ 'Tok karnına' = on a full stomach (after meals)." },
+                { tr: "Tamam, teşekkürler.", en: "Okay, thanks.", quality: "ok", fb: "Polite ✓ Confirming 'yemekten sonra' shows you understood 'tok karnına'." },
+                { tr: "Aç karnına mı içeyim?", en: "Should I take it on an empty stomach?", quality: "bad", fb: "Careful! 'Tok karnına' means full stomach, not 'aç karnına' (empty)." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "client_neg", emoji: "🤝", level: "B2–C1", title: "Client Pricing & Scope", desc: "Negotiate timeline, scope & confirm deliverables in Turkish",
+          speaker: "Müşteri (Hakan Bey)",
+          turns: [
+            {
+              tr: "Teklifinizi inceledik ama bütçemizin biraz üzerinde kaldı. Esneklik var mı?", ph: "tek-lee-fee-nee-ZEE een-jeh-leh-deek ah-mah büt-cheh-mee-zeen bee-rahz ü-zeh-reen-deh kahl-duh.", en: "We reviewed your proposal, but it's slightly above our budget. Is there flexibility?",
+              opts: [
+                { tr: "Kapsamı aşamalara bölersek bütçenize uygun bir çözüm bulabiliriz.", en: "If we phase the scope, we can find a solution fitting your budget.", quality: "best", fb: "Executive-level Turkish! ⭐ 'Kapsamı aşamalara bölersek' sounds confident and collaborative." },
+                { tr: "Fiyatı biraz düşürebiliriz belki.", en: "We can maybe lower the price a little.", quality: "ok", fb: "Clear ✓ Tying adjustments to scope ('kapsam') is stronger in business." },
+                { tr: "Hayır, fiyat kesinlikle değişmez.", en: "No, the price definitely won't change.", quality: "bad", fb: "A bit rigid! Offer a constructive trade-off instead." }
+              ]
+            },
+            {
+              tr: "Güzel fikir. İlk fazı gelecek ayın on beşine kadar teslim edebilir misiniz?", ph: "gü-ZEL fee-keer. eelk fah-zuh geh-leh-jek ah-yuhn on beh-shee-neh kah-dahr tes-leem eh-deh-bee-leer mee-see-neez?", en: "Good idea. Can you deliver phase one by the 15th of next month?",
+              opts: [
+                { tr: "Sözleşmeyi bu hafta imzalarsak on beşine yetiştirebiliriz.", en: "If we sign the contract this week, we can make the 15th.", quality: "best", fb: "Sharp negotiation! ⭐ 'Yetiştirebiliriz' = we can make the deadline." },
+                { tr: "Evet, yapabiliriz sanırım.", en: "Yes, we can do it I think.", quality: "ok", fb: "Polite ✓ Conditioning on contract sign-off protects your timeline." },
+                { tr: "İmkansız, çok erken.", en: "Impossible, too early.", quality: "bad", fb: "Too blunt for a client call — propose a realistic alternative date." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "simcard", emoji: "📱", level: "A2", title: "Istanbul SIM / eSIM Shop", desc: "Buy a tourist data package & confirm passport activation",
+          speaker: "Satış Danışmanı (Ece)",
+          turns: [
+            {
+              tr: "Merhaba! Nasıl yardımcı olabilirim?", ph: "mer-hah-BAH! nah-suhl yahr-duhm-juh oh-lah-bee-lee-reem?", en: "Hello! How can I help?",
+              opts: [
+                { tr: "Merhaba, turist paketi veya eSIM almak istiyorum. Ne kadar internet var?", en: "Hello, I want to get a tourist plan or eSIM. How much data is included?", quality: "best", fb: "Smooth & practical! ⭐ Asking 'ne kadar internet var?' gets straight to the point." },
+                { tr: "SIM kart lazım, internetli.", en: "I need a SIM card, with internet.", quality: "ok", fb: "Understood ✓" },
+                { tr: "Telefonum çalışmıyor, yap.", en: "My phone isn't working, fix it.", quality: "bad", fb: "Too abrupt! Always greet with 'Merhaba'." }
+              ]
+            },
+            {
+              tr: "25 GB internet ve 200 dakika var. Pasaportunuzu görebilir miyim?", ph: "yeer-mee besh gee-gah-bayt een-ter-net veh ee-kee yüz dah-kee-kah var.", en: "There is 25 GB data and 200 minutes. May I see your passport?",
+              opts: [
+                { tr: "Tabii, buyurun. Hattım ne zaman aktif olur?", en: "Of course, here you go. When will my line become active?", quality: "best", fb: "Native! ⭐ 'Buyurun' + 'ne zaman aktif olur?' is the exact question to ask." },
+                { tr: "İşte pasaportum.", en: "Here is my passport.", quality: "ok", fb: "Good ✓ 'Buyurun' sounds warmer than 'İşte'." },
+                { tr: "Pasaportum yok yanımda.", en: "I don't have my passport with me.", quality: "bad", fb: "Heads up: Turkish SIM registration legally requires your passport!" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "kahvalti", emoji: "🥐", level: "A2–B1", title: "Sunday Kahvaltı with Friends", desc: "Enjoy a classic Istanbul breakfast spread & chat naturally",
+          speaker: "Arkadaşın (Deniz)",
+          turns: [
+            {
+              tr: "Günaydın! Nihayet buluştuk. Serpme kahvaltı mı söyleyelim?", ph: "gü-nay-DUHN! nee-hah-yet boo-loosh-tuk. serp-meh kah-vahl-tuh muh söy-leh-yeh-leem?", en: "Good morning! We finally met up. Should we order the full spread breakfast?",
+              opts: [
+                { tr: "Harika olur! Bir de menemen ve sıcak simit isteyelim mi?", en: "That would be awesome! Shall we also ask for menemen and warm simit?", quality: "best", fb: "True Istanbulite energy! ⭐ 'Harika olur' + 'isteyelim mi?' is warm and natural." },
+                { tr: "Evet, çok açım, söyleyelim.", en: "Yes, I'm very hungry, let's order.", quality: "ok", fb: "Warm & natural ✓" },
+                { tr: "Hayır, sadece su içeceğim.", en: "No, I will only drink water.", quality: "bad", fb: "Don't miss Turkish serpme kahvaltı!" }
+              ]
+            },
+            {
+              tr: "Çaylar geldi! Türkçen gerçekten çok ilerlemiş, nasıl çalışıyorsun?", ph: "chay-LAHR gel-dee! türk-chen ger-chek-ten chok ee-ler-leh-meesh!", en: "The teas arrived! Your Turkish has really improved, how are you studying?",
+              opts: [
+                { tr: "Sağ ol! Her gün biraz dinliyorum ve konuşma pratiği yapıyorum.", en: "Thanks! I listen a bit every day and practice speaking.", quality: "best", fb: "Natural & modest! ⭐ 'Sağ ol' (thanks, informal) fits friends perfectly." },
+                { tr: "Teşekkürler, her gün pratik yapıyorum.", en: "Thank you, I practice every day.", quality: "ok", fb: "Great answer ✓" },
+                { tr: "Çalışmıyorum, zaten biliyorum.", en: "I don't study, I already know it.", quality: "bad", fb: "A bit cheeky — 'Sağ ol' keeps it warm!" }
+              ]
+            }
+          ]
+        }
+      );
+    }
+
+    // ------------------------------------------------------------------
+    // 1. LISTENING COMPREHENSION QUIZ (12 Istanbul Audio Clips)
+    // ------------------------------------------------------------------
+    const LISTEN_COMP_DATA = [
+      { scene: "☕ Café", level: "A1", tr: "Merhaba, iki tane orta şekerli Türk kahvesi ve bir bardak su alabilir miyim?", en: "Hello, could I get two medium-sweet Turkish coffees and a glass of water?", q: "What did the customer order?", opts: ["Two medium-sweet Turkish coffees & water", "One black coffee & tea", "Two teas & baklava", "One iced latte & juice"], ans: 0 },
+      { scene: "🚕 Taxi", level: "A2", tr: "Köprüde trafik çok yoğun, isterseniz sahil yolundan gidelim, on beş dakika sürer.", en: "Traffic is very heavy on the bridge; if you like let's take the coastal road, it takes 15 minutes.", q: "Why does the driver suggest the coastal road?", opts: ["The bridge is closed for repairs", "Traffic is heavy on the bridge", "The coastal road is cheaper", "The passenger asked to see the sea"], ans: 1 },
+      { scene: "💼 Business", level: "B1", tr: "Yarın saat ondaki toplantıyı öğleden sonra saat üçe erteleyebilir miyiz?", en: "Could we postpone tomorrow's 10 o'clock meeting to 3 PM in the afternoon?", q: "What time is the speaker proposing?", opts: ["Tomorrow at 10:00 AM", "Today at 3:00 PM", "Tomorrow at 3:00 PM", "Friday at 2:00 PM"], ans: 2 },
+      { scene: "💊 Pharmacy", level: "A2", tr: "Bu şurubu günde üç kez, yemeklerden sonra bir kaşık için. İki güne rahatlarsınız.", en: "Take one spoon of this syrup three times a day after meals. You'll feel better in two days.", q: "How should the medicine be taken?", opts: ["Once before bed", "Three times a day after meals", "Twice a day on an empty stomach", "Every four hours with milk"], ans: 1 },
+      { scene: "⛴️ Ferry", level: "A2", tr: "Sayın yolcularımız, Kadıköy vapuru beş dakika sonra ikinci iskeleden kalkacaktır.", en: "Dear passengers, the Kadıköy ferry will depart from pier two in five minutes.", q: "Where and when does the Kadıköy ferry leave?", opts: ["Pier 1 in 15 minutes", "Pier 2 in 5 minutes", "Pier 3 in 10 minutes", "Pier 2 right now"], ans: 1 },
+      { scene: "🏨 Hotel", level: "A2", tr: "Kahvaltı her sabah yedi ile on buçuk arasında teras katında servis edilmektedir.", en: "Breakfast is served every morning between 7:00 and 10:30 on the terrace floor.", q: "When and where is breakfast served?", opts: ["6:30–9:30 in the lobby", "7:00–10:30 on the terrace floor", "8:00–11:00 in the garden", "7:30–10:00 on the 2nd floor"], ans: 1 },
+      { scene: "🛍️ Bazaar", level: "B1", tr: "Normalde sekiz yüz lira ama sizin için altı yüz elli liraya bırakırım, nakit öderseniz.", en: "Normally it's 800 lira, but for you I'll let it go for 650 lira if you pay cash.", q: "What is the condition for the 650 lira price?", opts: ["Buying two items", "Paying by credit card", "Paying in cash", "Returning tomorrow"], ans: 2 },
+      { scene: "📦 Delivery", level: "B1", tr: "Merhaba, kargonuzla kapıdayım ama zile bastım açan olmadı. Güvenliğe bırakayım mı?", en: "Hello, I'm at the door with your package, I rang the bell but nobody answered. Should I leave it with security?", q: "What is the courier asking?", opts: ["For the apartment number", "If they can leave the package with security", "To come down to the street", "If they should deliver tomorrow"], ans: 1 },
+      { scene: "🏠 Flat Viewing", level: "B2", tr: "Daire güney cepheli olduğu için kışın çok sıcak oluyor, ayrıca metroya yürüyerek beş dakika.", en: "Because the apartment faces south, it stays very warm in winter, plus it's a five-minute walk to the metro.", q: "Which two advantages are mentioned?", opts: ["Sea view & parking", "Warm in winter & 5-min walk to metro", "Brand new furniture & gym", "Low rent & balcony"], ans: 1 },
+      { scene: "✈️ Airport", level: "B1", tr: "İstanbul'dan Dubai'ye gidecek uçağımızın kapısı B12 olarak güncellenmiştir.", en: "The gate for our flight from Istanbul to Dubai has been updated to B12.", q: "What changed for the Dubai flight?", opts: ["It was delayed by 12 minutes", "The boarding gate changed to B12", "It moved to Terminal 2", "Boarding has closed"], ans: 1 },
+      { scene: "🍽️ Restaurant", level: "A2", tr: "Bugün taze levrek ve ızgara köfte var. Başlangıç olarak mercimek çorbası öneririm.", en: "Today we have fresh sea bass and grilled meatballs. As a starter I recommend lentil soup.", q: "What does the waiter recommend as a starter?", opts: ["Greek salad", "Hummus & bread", "Lentil soup", "Grilled meatballs"], ans: 2 },
+      { scene: "📅 Weekend", level: "B1", tr: "Cumartesi hava yağmurlu görünüyor, o yüzden yürüyüşü pazar sabahına alsak nasıl olur?", en: "Saturday looks rainy, so how about we move the walk to Sunday morning?", q: "Why move the walk to Sunday morning?", opts: ["They are busy Saturday morning", "Saturday is forecasted to rain", "The park is closed on Saturday", "Sunday has a festival"], ans: 1 }
+    ];
+
+    let lcIdx = 0;
+    let lcAnswered = false;
+
+    function openListenComp() {
+      const sheet = document.getElementById("tools-sheet-overlay");
+      if (sheet) sheet.classList.add("hidden");
+      if (typeof switchTab === "function") switchTab("listencomp");
+      renderListenComp();
+    }
+
+    function renderListenComp() {
+      const item = LISTEN_COMP_DATA[lcIdx];
+      if (!item) return;
+      lcAnswered = false;
+      document.getElementById("lc-progress-pill").textContent = `${lcIdx + 1} / ${LISTEN_COMP_DATA.length}`;
+      document.getElementById("lc-scene-badge").textContent = item.scene;
+      document.getElementById("lc-level-badge").textContent = item.level;
+      document.getElementById("lc-question").textContent = item.q;
+      document.getElementById("lc-transcript-card").classList.add("hidden");
+      const optsBox = document.getElementById("lc-options");
+      optsBox.innerHTML = item.opts.map((o, i) =>
+        `<button data-lc-opt="${i}" type="button" class="w-full text-left px-3.5 py-3 rounded-2xl bg-white/95 border border-[#e6e3da] text-xs font-bold text-[#232433] active:scale-[0.99] transition">${o}</button>`
+      ).join("");
+      optsBox.querySelectorAll("[data-lc-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (lcAnswered) return;
+          lcAnswered = true;
+          const pick = Number(btn.dataset.lcOpt);
+          const ok = pick === item.ans;
+          optsBox.querySelectorAll("[data-lc-opt]").forEach((b, idx) => {
+            if (idx === item.ans) b.className = "w-full text-left px-3.5 py-3 rounded-2xl bg-[#eef6ef] border-2 border-[#99d0be] text-xs font-extrabold text-[#2e6b53]";
+            else if (idx === pick && !ok) b.className = "w-full text-left px-3.5 py-3 rounded-2xl bg-[#fff4f5] border-2 border-[#f6c9ce] text-xs font-extrabold text-[#b42336]";
+            else b.classList.add("opacity-50");
+          });
+          const banner = document.getElementById("lc-result-banner");
+          banner.textContent = ok ? "✅ Correct! (+20 XP)" : "Not quite — read the transcript & replay audio:";
+          banner.className = ok ? "text-xs font-extrabold text-[#2e6b53]" : "text-xs font-extrabold text-[#b42336]";
+          document.getElementById("lc-tr-text").textContent = item.tr;
+          document.getElementById("lc-en-text").textContent = item.en;
+          document.getElementById("lc-transcript-card").classList.remove("hidden");
+          if (ok && typeof addXP === "function") addXP(20);
+        });
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 2. LIVE VOWEL HARMONY & SUFFIX PLAYGROUND
+    // ------------------------------------------------------------------
+    const HM_PRESETS = ["ev", "kitap", "sokak", "iş", "ofis", "kahve", "arkadaş", "otel", "otobüs", "saat", "araba", "toplantı"];
+    const HM_FRONT_EXCEPTIONS = new Set(["saat", "kalp", "hayal", "harf", "alkol", "rol", "sembol"]);
+
+    function analyzeTurkishNoun(raw) {
+      const w = (raw || "").trim().toLowerCase();
+      if (!w) return null;
+      const vowels = [...w].filter(ch => "aeıioöuü".includes(ch));
+      const lastV = vowels.length ? vowels[vowels.length - 1] : "e";
+      const isFrontExc = HM_FRONT_EXCEPTIONS.has(w);
+      const isFront = isFrontExc || "eiöü".includes(lastV);
+      const v2 = isFront ? "e" : "a";
+      let v4 = "i";
+      if (isFrontExc) v4 = "i";
+      else if (lastV === "a" || lastV === "ı") v4 = "ı";
+      else if (lastV === "e" || lastV === "i") v4 = "i";
+      else if (lastV === "o" || lastV === "u") v4 = "u";
+      else if (lastV === "ö" || lastV === "ü") v4 = "ü";
+
+      const lastCh = w[w.length - 1];
+      const endsVowel = "aeıioöuü".includes(lastCh);
+      const isVoiceless = "fstkçşhp".includes(lastCh);
+      const dOrT = isVoiceless ? "t" : "d";
+
+      // Softening for vowel-initial suffixes (p->b, ç->c, t->d, k->ğ) on multi-letter words
+      let soft = w;
+      let softened = false;
+      if (!endsVowel && w.length >= 3 && !HM_FRONT_EXCEPTIONS.has(w)) {
+        if (lastCh === "p") { soft = w.slice(0, -1) + "b"; softened = true; }
+        else if (lastCh === "ç") { soft = w.slice(0, -1) + "c"; softened = true; }
+        else if (lastCh === "k") { soft = w.slice(0, -1) + "ğ"; softened = true; }
+      }
+
+      const bufY = endsVowel ? "y" : "";
+      const mySuffix = endsVowel ? "m" : (v4 + "m");
+
+      const forms = [
+        { label: "Plural (more than one)", tr: w + "l" + v2 + "r", rule: `2-way harmony (-l${v2}r)` },
+        { label: "In / At / On (Locative)", tr: w + dOrT + v2, rule: `${isVoiceless ? "Voiceless Fıstıkçı Şahap → -t" : "Voiced → -d"}${v2}` },
+        { label: "From (Ablative)", tr: w + dOrT + v2 + "n", rule: `${isVoiceless ? "Hardened → -t" : "Standard → -d"}${v2}n` },
+        { label: "To / Toward (Dative)", tr: (endsVowel ? w + "y" : soft) + v2, rule: `${endsVowel ? "Vowel buffer 'y' + -" : (softened ? "Softened + -" : "2-way → -")}${v2}` },
+        { label: "The [Object] (Accusative)", tr: (endsVowel ? w + "y" : soft) + v4, rule: `4-way harmony (${endsVowel ? "buffer 'y' + -" : (softened ? "softened + -" : "-")}${v4})` },
+        { label: "My (1st Possessive)", tr: (endsVowel ? w : soft) + mySuffix, rule: `4-way possessive (-${mySuffix})` },
+        { label: "With / By (Instrumental)", tr: w + bufY + "l" + v2, rule: `${endsVowel ? "Buffer 'y' + " : ""}-l${v2}` },
+        { label: "Is it [noun]? (Question)", tr: `${w} m${v4}?`, rule: `4-way question particle (m${v4})` }
+      ];
+
+      const summary = isFrontExc
+        ? `⭐ Loanword exception! "${w}" takes front vowels (-e / -i) despite its spelling.`
+        : `Last vowel "${lastV}" → 2-way uses "${v2}", 4-way uses "${v4}"${isVoiceless ? " · Ends in voiceless '" + lastCh + "' (d→t)" : ""}${softened ? " · Softens '" + lastCh + "' before vowels" : ""}.`;
+
+      return { forms, summary };
+    }
+
+    function openHarmonyLab() {
+      const sheet = document.getElementById("tools-sheet-overlay");
+      if (sheet) sheet.classList.add("hidden");
+      if (typeof switchTab === "function") switchTab("harmony");
+      renderHarmonyLab();
+    }
+
+    function renderHarmonyLab(wordOverride) {
+      const inp = document.getElementById("hm-input");
+      if (!inp) return;
+      if (wordOverride) inp.value = wordOverride;
+      const val = (inp.value || "ev").trim();
+      const presetsBox = document.getElementById("hm-presets");
+      if (presetsBox && !presetsBox.dataset.built) {
+        presetsBox.dataset.built = "1";
+        presetsBox.innerHTML = HM_PRESETS.map(p =>
+          `<button data-hm-p="${p}" type="button" class="px-2.5 py-1 rounded-full bg-[#fcfbf5] border border-[#e6e3da] text-[10px] font-extrabold text-[#232433] active:scale-95 transition">${p}</button>`
+        ).join("");
+        presetsBox.querySelectorAll("[data-hm-p]").forEach(b => {
+          b.addEventListener("click", () => renderHarmonyLab(b.dataset.hmP));
+        });
+      }
+      const res = analyzeTurkishNoun(val);
+      if (!res) return;
+      document.getElementById("hm-rule-summary").textContent = res.summary;
+      const grid = document.getElementById("hm-results-grid");
+      grid.innerHTML = res.forms.map((f, i) => `
+        <div class="flex items-center justify-between gap-2 bg-white/95 border border-[#e6e3da] rounded-2xl px-3.5 py-2.5">
+          <div class="min-w-0">
+            <div class="text-[10px] font-extrabold uppercase text-slate-400">${f.label}</div>
+            <div class="text-sm font-extrabold text-[#232433]">${f.tr}</div>
+            <div class="text-[10px] text-slate-500">${f.rule}</div>
+          </div>
+          <button data-hm-aud="${i}" type="button" class="px-2.5 py-1.5 rounded-full bg-[#f4eff9] text-[#5b34cd] text-xs font-extrabold shrink-0 active:scale-95 transition">🔊</button>
+        </div>
+      `).join("");
+      grid.querySelectorAll("[data-hm-aud]").forEach(b => {
+        b.addEventListener("click", () => {
+          const item = res.forms[Number(b.dataset.hmAud)];
+          if (item) speakTurkish(item.tr);
+        });
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // 3. 5-MINUTE GUIDED DAILY SPRINT (4-Step Micro-Workout)
+    // ------------------------------------------------------------------
+    let spStep = 0;
+    let spCards = [];
+    let spCardSub = 0;
+    let spQuizSub = 0;
+
+    function openDailySprint() {
+      const sheet = document.getElementById("tools-sheet-overlay");
+      if (sheet) sheet.classList.add("hidden");
+      if (typeof switchTab === "function") switchTab("sprint");
+      spStep = 0;
+      spCardSub = 0;
+      spQuizSub = 0;
+      // Pick 5 varied cards from vocabData
+      const pool = typeof vocabData !== "undefined" ? vocabData : [];
+      const start = Math.floor(Math.random() * Math.max(1, pool.length - 10));
+      spCards = pool.slice(start, start + 5);
+      renderSprintStep();
+    }
+
+    function renderSprintStep() {
+      const pill = document.getElementById("sp-step-pill");
+      const bar = document.getElementById("sp-progress-bar");
+      const box = document.getElementById("sp-stage-box");
+      if (!box) return;
+
+      if (spStep === 0) {
+        // Step 1: 3 Quick Flashcards
+        const c = spCards[spCardSub] || vocabData[0];
+        pill.textContent = `Step 1 / 4 · Card ${spCardSub + 1}/3`;
+        bar.style.width = "25%";
+        box.innerHTML = `
+          <div class="text-[10px] font-extrabold uppercase text-[#5b34cd]">Step 1 · Rapid Vocab Warmup</div>
+          <div class="matte-lilac rounded-2xl p-4 text-center space-y-1.5">
+            <div class="text-xl font-extrabold text-[#232433]">${c.tr}</div>
+            <div class="text-xs font-semibold text-slate-500">/${c.ph || ""}/</div>
+            <div class="text-sm font-extrabold text-[#5b34cd] pt-1">${c.en}</div>
+            <div class="text-[11px] text-slate-600 pt-1">${c.exTr || ""}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="sp-aud-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-[#f4eff9] text-[#5b34cd] text-xs font-extrabold">🔊 Hear</button>
+            <button id="sp-next-card" type="button" class="flex-1 py-2.5 rounded-2xl bg-[#3b3c53] text-white text-xs font-extrabold">${spCardSub < 2 ? "Next Card →" : "Go to Step 2: Quiz →"}</button>
+          </div>
+        `;
+        document.getElementById("sp-aud-btn").addEventListener("click", () => speakTurkish(c.tr));
+        document.getElementById("sp-next-card").addEventListener("click", () => {
+          if (spCardSub < 2) { spCardSub++; renderSprintStep(); }
+          else { spStep = 1; renderSprintStep(); }
+        });
+      } else if (spStep === 1) {
+        // Step 2: 2 Speed Quiz Questions
+        const target = spCards[spQuizSub] || vocabData[0];
+        const distractors = vocabData.filter(x => x.id !== target.id).slice(0, 3);
+        const opts = [target, ...distractors].sort((a, b) => a.tr.localeCompare(b.tr));
+        pill.textContent = `Step 2 / 4 · Quiz ${spQuizSub + 1}/2`;
+        bar.style.width = "50%";
+        box.innerHTML = `
+          <div class="text-[10px] font-extrabold uppercase text-[#2e6b53]">Step 2 · Instant Recall Check</div>
+          <div class="text-base font-extrabold text-[#232433]">What does <span class="text-[#5b34cd]">"${target.tr}"</span> mean?</div>
+          <div class="space-y-2">${opts.map((o, i) => `<button data-sp-q="${i}" type="button" class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-[#fcfbf5] border border-[#e6e3da] text-xs font-bold text-[#232433]">${o.en}</button>`).join("")}</div>
+          <div id="sp-q-fb" class="hidden text-xs font-extrabold"></div>
+        `;
+        box.querySelectorAll("[data-sp-q]").forEach(b => {
+          b.addEventListener("click", () => {
+            const pick = opts[Number(b.dataset.spQ)];
+            const ok = pick.id === target.id;
+            const fb = document.getElementById("sp-q-fb");
+            fb.classList.remove("hidden");
+            fb.textContent = ok ? "✅ Correct!" : `Answer: ${target.en}`;
+            fb.className = ok ? "text-xs font-extrabold text-[#2e6b53]" : "text-xs font-extrabold text-[#b42336]";
+            speakTurkish(target.tr);
+            setTimeout(() => {
+              if (spQuizSub < 1) { spQuizSub++; renderSprintStep(); }
+              else { spStep = 2; renderSprintStep(); }
+            }, 650);
+          });
+        });
+      } else if (spStep === 2) {
+        // Step 3: 1 Listening Clip
+        const clip = LISTEN_COMP_DATA[Math.floor(Math.random() * LISTEN_COMP_DATA.length)];
+        pill.textContent = "Step 3 / 4 · Ear Check";
+        bar.style.width = "75%";
+        box.innerHTML = `
+          <div class="text-[10px] font-extrabold uppercase text-[#5b34cd]">Step 3 · Real Istanbul Listening</div>
+          <button id="sp-clip-play" type="button" class="w-full py-3 rounded-2xl bg-[#3b3c53] text-white text-xs font-extrabold">🔊 Play Turkish Clip</button>
+          <div class="text-sm font-extrabold text-[#232433]">${clip.q}</div>
+          <div class="space-y-2">${clip.opts.map((o, i) => `<button data-sp-l="${i}" type="button" class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-[#fcfbf5] border border-[#e6e3da] text-xs font-bold text-[#232433]">${o}</button>`).join("")}</div>
+          <div id="sp-l-fb" class="hidden text-xs font-semibold text-slate-600 bg-[#f4eff9] p-2.5 rounded-xl"></div>
+        `;
+        document.getElementById("sp-clip-play").addEventListener("click", () => speakTurkish(clip.tr));
+        box.querySelectorAll("[data-sp-l]").forEach(b => {
+          b.addEventListener("click", () => {
+            const ok = Number(b.dataset.spL) === clip.ans;
+            const fb = document.getElementById("sp-l-fb");
+            fb.classList.remove("hidden");
+            fb.innerHTML = `<strong>${ok ? "✅ Spot on!" : "Transcript:"}</strong> ${clip.tr} <br/><span class="text-slate-500">${clip.en}</span>`;
+            setTimeout(() => { spStep = 3; renderSprintStep(); }, 1100);
+          });
+        });
+      } else if (spStep === 3) {
+        // Step 4: Repeat Out Loud + Complete
+        const prompt = SENTENCE_STUDIO_DATA[Math.floor(Math.random() * SENTENCE_STUDIO_DATA.length)];
+        pill.textContent = "Step 4 / 4 · Speak It";
+        bar.style.width = "95%";
+        box.innerHTML = `
+          <div class="text-[10px] font-extrabold uppercase text-[#2e6b53]">Step 4 · Shadow & Speak Out Loud</div>
+          <div class="matte-mint rounded-2xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-slate-500">${prompt.en}</div>
+            <div class="text-base font-extrabold text-[#232433]">${prompt.tr}</div>
+            <div class="text-[11px] text-slate-600">${prompt.tip}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="sp-say-aud" type="button" class="px-4 py-2.5 rounded-2xl bg-[#f4eff9] text-[#5b34cd] text-xs font-extrabold">🔊 Listen</button>
+            <button id="sp-finish-btn" type="button" class="flex-1 py-2.5 rounded-2xl bg-[#5b34cd] text-white text-xs font-extrabold">I Said It! Finish Sprint (+50 XP) 🎉</button>
+          </div>
+        `;
+        document.getElementById("sp-say-aud").addEventListener("click", () => speakTurkish(prompt.tr));
+        document.getElementById("sp-finish-btn").addEventListener("click", () => {
+          spStep = 4;
+          if (typeof addXP === "function") addXP(50);
+          renderSprintStep();
+        });
+      } else {
+        pill.textContent = "Completed ✓";
+        bar.style.width = "100%";
+        box.innerHTML = `
+          <div class="text-center py-4 space-y-2">
+            <div class="text-3xl">🎉</div>
+            <div class="text-lg font-extrabold text-[#232433]">5-Min Sprint Complete!</div>
+            <div class="text-xs font-bold text-[#5b34cd]">+50 XP earned · Harika gidiyorsun!</div>
+            <div class="flex items-center justify-center gap-2 pt-2">
+              <button id="sp-again-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-[#f4eff9] text-[#5b34cd] text-xs font-extrabold">Another Sprint</button>
+              <button id="sp-home-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-[#3b3c53] text-white text-xs font-extrabold">Back Home</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("sp-again-btn").addEventListener("click", openDailySprint);
+        document.getElementById("sp-home-btn").addEventListener("click", () => switchTab("home"));
+      }
+    }
+
+    function initV15() {
+      const lcLaunch = document.getElementById("ql-listencomp-btn");
+      if (lcLaunch) lcLaunch.addEventListener("click", openListenComp);
+
+      const lcPlay = document.getElementById("lc-play-btn");
+      if (lcPlay) lcPlay.addEventListener("click", () => {
+        const item = LISTEN_COMP_DATA[lcIdx];
+        if (item) speakTurkish(item.tr);
+      });
+
+      const lcSlow = document.getElementById("lc-slow-btn");
+      if (lcSlow) lcSlow.addEventListener("click", () => {
+        const item = LISTEN_COMP_DATA[lcIdx];
+        if (item) speakTurkish(item.tr, 0.7);
+      });
+
+      const lcNext = document.getElementById("lc-next-btn");
+      if (lcNext) lcNext.addEventListener("click", () => {
+        lcIdx = (lcIdx + 1) % LISTEN_COMP_DATA.length;
+        renderListenComp();
+      });
+
+      const hmLaunch = document.getElementById("ql-harmony-btn");
+      if (hmLaunch) hmLaunch.addEventListener("click", openHarmonyLab);
+
+      const hmGo = document.getElementById("hm-go-btn");
+      if (hmGo) hmGo.addEventListener("click", () => renderHarmonyLab());
+
+      const hmInp = document.getElementById("hm-input");
+      if (hmInp) hmInp.addEventListener("keydown", (e) => { if (e.key === "Enter") renderHarmonyLab(); });
+
+      const spLaunch = document.getElementById("ql-sprint-btn");
+      if (spLaunch) spLaunch.addEventListener("click", openDailySprint);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initV15);
+    } else {
+      initV15();
     }
 
   </script>
