@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>TürkçePro v12 · Pro Turkish Fluency Studio</title>
+  <title>TürkçePro v13 · Real-World Turkish Immersion</title>
   
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,6 +226,59 @@
     body.dark-theme input, body.dark-theme textarea, body.dark-theme select { background-color: #1c1e2c !important; color: #f1f0f6 !important; border-color: rgba(255,255,255,0.14) !important; }
     body.dark-theme .lexora-tile .text-\[\#232433\] { color: #232433 !important; }
 
+  
+    /* v14.1: Select & Translate Everywhere Popover + Tap-Word Mode */
+    #app-main, #app-main p, #app-main span, #app-main div, #app-main h1, #app-main h2, #app-main h3, #app-main li {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    #app-main button, #app-main svg { -webkit-user-select: none; user-select: none; }
+    body.tap-word-on #app-main p,
+    body.tap-word-on #app-main .story-line-text,
+    body.tap-word-on #app-main .tap-word-hint { cursor: pointer; }
+    #sel-translate-bar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 74px;
+      z-index: 70;
+      background: rgba(252, 251, 245, 0.98);
+      border: 1.5px solid #d5d2e9;
+      border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(35, 36, 51, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: selPopIn 0.16s ease-out;
+    }
+    @keyframes selPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    body.dark-theme #sel-translate-bar {
+      background: rgba(31, 33, 48, 0.98) !important;
+      border-color: rgba(167, 139, 250, 0.4) !important;
+    }
+    .tap-mode-pill-on {
+      background: #5b34cd !important;
+      color: #ffffff !important;
+      border-color: #5b34cd !important;
+    }
+    .sb-tile {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid #d5d2e9;
+      background: #ffffff;
+      color: #232433;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .sb-tile:active { transform: scale(0.95); }
+    .sb-tile.used { opacity: 0.35; pointer-events: none; }
+
   </style>
 </head>
 <body>
@@ -245,6 +298,7 @@
       </button>
 
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="toggle-tap-word-btn" type="button" class="inline-flex items-center gap-0.5 px-2 py-1.5 rounded-full bg-white/95 border border-[#e6e3da] text-[#5b34cd] text-[10px] font-extrabold shadow-sm active:scale-95 transition shrink-0" title="Tap or highlight any word anywhere to translate">👆<span>Tap</span></button>
         <button id="open-translate-sheet-btn" type="button" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#f4eff9] border border-[#d5d2e9] text-[#5b34cd] text-[11px] font-extrabold shadow-sm active:scale-95 transition shrink-0" title="Open Translator (EN ⇄ TR)">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
           <span>Translate</span>
@@ -261,7 +315,7 @@
     </header>
 
     <!-- MAIN STAGE -->
-    <main class="flex-1 min-h-0 relative overflow-hidden">
+    <main id="app-main" class="flex-1 min-h-0 relative overflow-hidden">
 
       <!-- 1. HOME HUB (Flagship Guided Path + Exact Lexora Matte Pastel Irregular Shapes) -->
       <section id="view-home" class="h-full flex flex-col px-4 pt-1 pb-2 gap-3 overflow-y-auto no-scrollbar">
@@ -406,6 +460,21 @@
           </button>
         </div>
 
+        <!-- SMART COACH & WEEKLY MISSIONS (v13) -->
+        <div class="matte-card rounded-3xl p-3 space-y-2 shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-[#eef6ef] text-emerald-800 text-[9px] font-extrabold">🧠 Smart Coach</span>
+                <span id="streak-freeze-pill" class="px-2 py-0.5 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[9px] font-extrabold">❄️ 1 Freeze</span>
+              </div>
+              <div id="coach-tip-text" class="text-[11px] font-bold text-[#232433] mt-1 leading-snug">Boost your ear with a 2-min Blind Listen drill.</div>
+            </div>
+            <button id="coach-go-btn" type="button" class="px-3 py-1.5 rounded-full bg-[#3b3c53] text-white text-[10px] font-extrabold shrink-0 active:scale-95 transition">Go →</button>
+          </div>
+          <div id="weekly-missions-row" class="grid grid-cols-3 gap-1.5 pt-1 border-t border-[#ece9e0] text-[9px] font-extrabold"></div>
+        </div>
+
         <!-- WORD OF THE DAY (Clear label + Random Explorer + Audio + Favorite) -->
         <div class="matte-card rounded-3xl p-3.5 space-y-2 shrink-0">
           <div class="flex items-center justify-between gap-2">
@@ -471,11 +540,12 @@
             <div class="flex-1 h-1.5 rounded-full bg-[#e9e6de] overflow-hidden">
               <div id="card-progress-bar" class="h-full rounded-full bg-[#5b34cd] transition-all duration-300" style="width: 1%;"></div>
             </div>
+            <button id="card-dir-toggle" type="button" class="px-2 py-0.5 rounded-full bg-[#f4eff9] border border-[#d5d2e9] text-[#5b34cd] text-[10px] font-extrabold active:scale-95 transition shrink-0" title="Flip flashcard direction">TR → EN</button>
             <span id="mastery-pill" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#eef6ef] text-emerald-800 border border-[#99d0be] shrink-0">0%</span>
           </div>
 
           <div id="card-swipe-zone" class="perspective flex-1 min-h-[210px] w-full">
-            <div id="flashcard" class="card-inner cursor-pointer select-none">
+            <div id="flashcard" class="card-inner cursor-pointer">
               <div class="card-face matte-lilac rounded-3xl p-5 flex flex-col justify-between text-center overflow-hidden">
                 <div class="flex items-center justify-between gap-2">
                   <span id="front-level-tag" class="px-3 py-1 rounded-full bg-white text-[#5b34cd] text-[10px] font-extrabold">A1</span>
@@ -909,6 +979,114 @@
         <div id="placement-stage" class="flex-1 min-h-0 flex flex-col gap-2.5"></div>
       </section>
 
+
+      <!-- 4H. NUMBERS, PRICES & TIME EAR TRAINER -->
+      <section id="view-numbers" class="hidden h-full flex flex-col px-4 py-1.5 gap-2.5 overflow-y-auto no-scrollbar pb-3">
+        <div class="flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <button data-go="home" type="button" class="home-tile w-8 h-8 rounded-full bg-white border border-[#e6e3da] text-xs font-extrabold">←</button>
+            <div>
+              <h2 class="text-sm font-extrabold text-[#232433] leading-tight">Numbers, Prices &amp; Time</h2>
+              <div class="text-[10px] font-semibold text-slate-500">Train your ear for real shops &amp; schedules</div>
+            </div>
+          </div>
+          <span id="num-score-pill" class="px-2.5 py-1 rounded-full bg-[#eef6ef] text-emerald-800 text-[10px] font-extrabold">0 ✓</span>
+        </div>
+        <div class="grid grid-cols-3 p-1 rounded-full bg-white border border-[#e6e3da] text-[10px] font-extrabold shrink-0">
+          <button id="num-tab-price" type="button" class="py-1.5 rounded-full bg-[#3b3c53] text-white transition">₺ Prices</button>
+          <button id="num-tab-time" type="button" class="py-1.5 rounded-full text-slate-600 transition">⏰ Clock</button>
+          <button id="num-tab-ref" type="button" class="py-1.5 rounded-full text-slate-600 transition">📋 Cheat Sheet</button>
+        </div>
+        <div id="numbers-stage" class="flex-1 min-h-0 flex flex-col gap-2.5 pb-2"></div>
+      </section>
+
+      <!-- 4I. REAL-WORLD ISTANBUL MICRO-READS -->
+      <section id="view-realworld" class="hidden h-full flex flex-col px-4 py-1.5 gap-2.5 overflow-y-auto no-scrollbar pb-3">
+        <div class="flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <button data-go="home" type="button" class="home-tile w-8 h-8 rounded-full bg-white border border-[#e6e3da] text-xs font-extrabold">←</button>
+            <div>
+              <h2 class="text-sm font-extrabold text-[#232433] leading-tight">Real-World Istanbul Reads</h2>
+              <div class="text-[10px] font-semibold text-slate-500">Menus, WhatsApp, Metro, SMS &amp; Street Signs</div>
+            </div>
+          </div>
+          <button id="rw-en-toggle" type="button" class="px-2.5 py-1 rounded-full bg-white border border-[#e6e3da] text-[10px] font-bold text-slate-700">Hide EN</button>
+        </div>
+        <div id="realworld-list" class="space-y-2.5 pb-2"></div>
+      </section>
+
+      <!-- 4J. COMMUTE / GYM HANDS-FREE AUDIO PLAYLIST -->
+      <section id="view-commute" class="hidden h-full flex flex-col px-4 py-1.5 gap-2.5 overflow-y-auto no-scrollbar pb-3">
+        <div class="flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <button data-go="home" type="button" class="home-tile w-8 h-8 rounded-full bg-white border border-[#e6e3da] text-xs font-extrabold">←</button>
+            <div>
+              <h2 class="text-sm font-extrabold text-[#232433] leading-tight">Commute Audio Playlist</h2>
+              <div class="text-[10px] font-semibold text-slate-500">Eyes-free Turkish → pause → English loop</div>
+            </div>
+          </div>
+          <span id="cm-counter-pill" class="px-2.5 py-1 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[10px] font-extrabold">0 / 0</span>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+          <button data-cmsrc="DailyTalk" type="button" class="cm-src-btn shrink-0 px-3 py-1.5 rounded-full bg-[#5b34cd] text-white text-[10px] font-extrabold">🗣️ Daily Connectors</button>
+          <button data-cmsrc="mistakes" type="button" class="cm-src-btn shrink-0 px-3 py-1.5 rounded-full bg-white border border-[#e6e3da] text-slate-700 text-[10px] font-bold">🎯 Mistakes</button>
+          <button data-cmsrc="favs" type="button" class="cm-src-btn shrink-0 px-3 py-1.5 rounded-full bg-white border border-[#e6e3da] text-slate-700 text-[10px] font-bold">♥ Saved</button>
+          <button data-cmsrc="Business" type="button" class="cm-src-btn shrink-0 px-3 py-1.5 rounded-full bg-white border border-[#e6e3da] text-slate-700 text-[10px] font-bold">💼 Business</button>
+          <button data-cmsrc="TopWords" type="button" class="cm-src-btn shrink-0 px-3 py-1.5 rounded-full bg-white border border-[#e6e3da] text-slate-700 text-[10px] font-bold">⭐ Top 40</button>
+        </div>
+        <div class="matte-lilac rounded-3xl p-5 text-center space-y-2.5 flex-1 flex flex-col justify-center">
+          <div id="cm-phase-badge" class="inline-block mx-auto px-3 py-1 rounded-full bg-white text-[#5b34cd] text-[10px] font-extrabold">Ready to Play</div>
+          <div id="cm-tr" class="text-2xl font-extrabold text-[#232433] leading-tight">—</div>
+          <div id="cm-ph" class="text-xs font-mono font-bold text-[#5b34cd]">—</div>
+          <div id="cm-en" class="text-sm font-semibold text-slate-600">—</div>
+          <div id="cm-ex" class="text-[11px] text-slate-500 pt-1"></div>
+        </div>
+        <div class="matte-card rounded-3xl p-3.5 flex items-center justify-between gap-3 shrink-0">
+          <button id="cm-prev-btn" type="button" class="w-11 h-11 rounded-full bg-[#fcfbf5] border border-[#e6e3da] text-base font-extrabold active:scale-95 transition">⏮</button>
+          <button id="cm-play-btn" type="button" class="flex-1 h-12 rounded-2xl bg-[#3b3c53] text-white text-sm font-extrabold active:scale-95 transition">▶ Start Commute Loop</button>
+          <button id="cm-next-btn" type="button" class="w-11 h-11 rounded-full bg-[#fcfbf5] border border-[#e6e3da] text-base font-extrabold active:scale-95 transition">⏭</button>
+        </div>
+      </section>
+
+      <!-- v14.1: SENTENCE BUILDER STUDIO -->
+      <section id="view-sentences" class="hidden h-full flex flex-col px-4 py-1.5 gap-2.5 overflow-y-auto no-scrollbar pb-4">
+        <div class="flex items-center justify-between gap-2 shrink-0">
+          <button data-go="home" type="button" class="home-tile w-8 h-8 rounded-full bg-white border border-[#e6e3da] text-xs font-extrabold flex items-center justify-center shrink-0">←</button>
+          <div class="flex-1">
+            <h2 class="text-base font-extrabold text-[#232433] leading-tight">✍️ Sentence Builder</h2>
+            <p class="text-[10px] font-semibold text-slate-500">Build natural Turkish sentences · tap tiles or type</p>
+          </div>
+          <span id="sb-progress-pill" class="px-2.5 py-1 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[10px] font-extrabold">1 / 20</span>
+        </div>
+
+        <div class="matte-lilac rounded-3xl p-4 space-y-2 border border-[#d5d2e9]">
+          <div class="flex items-center justify-between">
+            <span id="sb-cat-badge" class="px-2 py-0.5 rounded-full bg-white/85 text-[#5b34cd] text-[10px] font-extrabold">Café</span>
+            <button id="sb-hint-btn" type="button" class="px-2 py-0.5 rounded-full bg-white/85 text-slate-600 text-[10px] font-extrabold active:scale-95 transition">💡 Hint</button>
+          </div>
+          <div id="sb-prompt-en" class="text-base font-extrabold text-[#232433] leading-snug"></div>
+          <div id="sb-hint-box" class="hidden text-[11px] font-semibold text-[#5b34cd] bg-white/80 px-2.5 py-1.5 rounded-xl"></div>
+        </div>
+
+        <div class="bg-white/95 border border-[#e6e3da] rounded-3xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase text-slate-400">Your Turkish Sentence</span>
+            <button id="sb-clear-btn" type="button" class="text-[10px] font-extrabold text-slate-500">Clear</button>
+          </div>
+          <div id="sb-answer-tray" class="min-h-[48px] p-2 rounded-2xl bg-[#fcfbf5] border border-dashed border-[#d5d2e9] flex flex-wrap gap-1.5 items-center"></div>
+          <input id="sb-type-input" type="text" placeholder="Or type directly in Turkish…" class="w-full px-3 py-2 rounded-xl bg-[#fcfbf5] border border-[#e6e3da] text-xs font-bold text-[#232433] focus:outline-none focus:border-[#5b34cd]" />
+          <div id="sb-tile-bank" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div id="sb-feedback" class="hidden rounded-2xl p-3 text-xs space-y-1.5 border"></div>
+
+        <div class="flex items-center gap-2">
+          <button id="sb-check-btn" type="button" class="flex-1 py-2.5 rounded-2xl bg-[#3b3c53] text-white text-xs font-extrabold active:scale-95 transition">Check Sentence ✓</button>
+          <button id="sb-audio-btn" type="button" class="px-3.5 py-2.5 rounded-2xl bg-[#f4eff9] border border-[#d5d2e9] text-[#5b34cd] text-xs font-extrabold active:scale-95 transition">🔊</button>
+          <button id="sb-next-btn" type="button" class="px-3.5 py-2.5 rounded-2xl bg-[#eef6ef] border border-[#99d0be] text-[#232433] text-xs font-extrabold active:scale-95 transition">Next →</button>
+        </div>
+      </section>
+
       <!-- 5. SMART SENTENCE BUILDER (Strict Time ↔ Tense Grammar Guard!) -->
       <section id="view-build" class="hidden h-full flex flex-col px-4 py-1.5 gap-2.5 overflow-y-auto no-scrollbar pb-3">
         <div class="flex items-center justify-between shrink-0">
@@ -1098,7 +1276,35 @@
       </div>
     </div>
 
-        <!-- GLOBAL SLIDE-UP TRANSLATOR BOTTOM SHEET (Accessible from ALL pages!) -->
+        <!-- v14.1 FLOATING SELECT & TRANSLATE EVERYWHERE POPOVER -->
+    <div id="sel-translate-bar" class="hidden p-3 space-y-2">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="sel-tr-dir-badge" class="px-1.5 py-0.5 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[9px] font-extrabold">TR → EN</span>
+            <span id="sel-tr-source" class="text-[12px] font-extrabold text-[#232433] truncate max-w-[200px]"></span>
+            <span id="sel-tr-root-badge" class="hidden px-1.5 py-0.5 rounded-full bg-[#eef6ef] text-[#2e6b53] text-[9px] font-extrabold"></span>
+          </div>
+          <div id="sel-tr-meaning" class="text-[14px] font-extrabold text-[#5b34cd] leading-snug mt-0.5">Translating…</div>
+          <div id="sel-tr-ph" class="text-[10px] font-semibold text-slate-500"></div>
+        </div>
+        <button id="sel-tr-close" type="button" class="w-7 h-7 rounded-full bg-white border border-[#e6e3da] text-slate-500 text-sm font-extrabold shrink-0 active:scale-95 transition">&times;</button>
+      </div>
+      <div id="sel-tr-anatomy" class="hidden text-[10px] font-bold text-[#232433] bg-[#f4eff9]/80 px-2.5 py-1 rounded-xl"></div>
+      <div id="sel-tr-example" class="hidden flex items-center justify-between gap-2 text-[10px] bg-white/85 border border-[#e6e3da] px-2.5 py-1.5 rounded-xl">
+        <div id="sel-tr-example-text" class="min-w-0 text-slate-600"></div>
+        <button id="sel-tr-ex-aud" type="button" class="px-2 py-0.5 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[10px] font-extrabold shrink-0">🔊</button>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="sel-tr-play" type="button" class="px-2.5 py-1.5 rounded-full bg-[#3b3c53] text-white text-[10px] font-extrabold active:scale-95 transition">🔊 Listen</button>
+        <button id="sel-tr-slow" type="button" class="px-2 py-1.5 rounded-full bg-white border border-[#e6e3da] text-[#232433] text-[10px] font-extrabold active:scale-95 transition">🐢 0.7x</button>
+        <button id="sel-tr-flip" type="button" class="px-2 py-1.5 rounded-full bg-white border border-[#e6e3da] text-slate-600 text-[10px] font-extrabold active:scale-95 transition">⇄ Flip</button>
+        <button id="sel-tr-save" type="button" class="px-2.5 py-1.5 rounded-full bg-[#eef6ef] border border-[#99d0be] text-[#232433] text-[10px] font-extrabold active:scale-95 transition">+ Deck</button>
+        <button id="sel-tr-open-full" type="button" class="ml-auto px-2 py-1.5 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[10px] font-extrabold active:scale-95 transition">↗ Full</button>
+      </div>
+    </div>
+
+    <!-- GLOBAL SLIDE-UP TRANSLATOR BOTTOM SHEET (Accessible from ALL pages!) -->
     <div id="translate-sheet-overlay" class="hidden absolute inset-0 z-50 bg-slate-900/35 backdrop-blur-[2px] flex items-end">
       <div class="sheet-up w-full bg-[#fcfbf5] rounded-t-3xl p-4 pb-6 space-y-3 max-h-[86%] overflow-y-auto no-scrollbar shadow-2xl border-t border-[#e6e3da]">
         <div class="w-10 h-1 rounded-full bg-slate-300 mx-auto"></div>
@@ -1109,7 +1315,7 @@
             </span>
             <div>
               <h3 class="text-sm font-extrabold text-[#232433] leading-tight">Quick Translator</h3>
-              <div id="tr-mode-badge" class="text-[10px] font-semibold text-slate-500">Offline 380 + Live EN ⇄ TR</div>
+              <div id="tr-mode-badge" class="text-[10px] font-semibold text-slate-500">Offline 500+ &amp; Live EN ⇄ TR</div>
             </div>
           </div>
           <button id="close-translate-sheet-btn" type="button" class="w-8 h-8 rounded-full bg-white border border-[#e6e3da] text-slate-600 text-base font-bold flex items-center justify-center">&times;</button>
@@ -1149,6 +1355,13 @@
         </div>
 
         <div id="tr-matches-box" class="space-y-1.5"></div>
+        <div id="tr-history-wrap" class="pt-1 border-t border-[#e6e3da] space-y-1.5 hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase text-slate-400">Recent Lookups</span>
+            <button id="tr-history-clear" type="button" class="text-[10px] font-bold text-slate-400">Clear</button>
+          </div>
+          <div id="tr-history-box" class="space-y-1.5"></div>
+        </div>
       </div>
     </div>
 
@@ -1169,6 +1382,16 @@
           <button id="ql-scramble-btn" type="button" class="matte-card rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">🔀</div><div class="text-xs font-extrabold text-[#232433] mt-1">Word Scramble</div><div class="text-[10px] text-slate-500">SOV sentence order</div></button>
           <button id="ql-shadow-btn" type="button" class="matte-card rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">🗣️</div><div class="text-xs font-extrabold text-[#232433] mt-1">Hands-Free Loop</div><div class="text-[10px] text-slate-500">Pimsleur shadowing</div></button>
           <button id="ql-placement-btn" type="button" class="matte-lilac rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">🎯</div><div class="text-xs font-extrabold text-[#232433] mt-1">Level Placement</div><div class="text-[10px] text-slate-500">2-min CEFR check</div></button>
+          <button id="ql-numbers-btn" type="button" class="matte-card rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">₺</div><div class="text-xs font-extrabold text-[#232433] mt-1">Numbers &amp; Time</div><div class="text-[10px] text-slate-500">Prices, clocks &amp; dates</div></button>
+          <button id="ql-realworld-btn" type="button" class="matte-mint rounded-2xl p-3 text-left active:scale-95 transition"><div class="text-base">🏙️</div><div class="text-xs font-extrabold text-[#232433] mt-1">Real-World Reads</div><div class="text-[10px] text-slate-500">Menus, SMS &amp; signs</div></button>
+          <button id="ql-sentences-btn" type="button" class="col-span-2 matte-cream border border-[#e6e3da] rounded-2xl p-3 text-left flex items-center justify-between active:scale-95 transition">
+            <div class="flex items-center gap-2.5"><span class="text-base">✍️</span><div><div class="text-xs font-extrabold text-[#232433]">Sentence Builder Studio</div><div class="text-[10px] text-slate-500">20 real-life prompts · tap tiles or type Turkish</div></div></div>
+            <span class="text-xs font-extrabold text-[#5b34cd]">Go →</span>
+          </button>
+          <button id="ql-commute-btn" type="button" class="col-span-2 matte-lilac rounded-2xl p-3 text-left flex items-center justify-between active:scale-95 transition">
+            <div class="flex items-center gap-2.5"><span class="text-base">🎧</span><div><div class="text-xs font-extrabold text-[#232433]">Commute / Gym Audio Playlist</div><div class="text-[10px] text-slate-500">Eyes-free Turkish → pause → English loop</div></div></div>
+            <span class="text-xs font-extrabold text-[#5b34cd]">Play ▶</span>
+          </button>
           <button id="ql-stats-btn" type="button" class="col-span-2 matte-card rounded-2xl p-3 text-left flex items-center justify-between active:scale-95 transition">
             <div class="flex items-center gap-2.5"><span class="text-base">📊</span><div><div class="text-xs font-extrabold text-[#232433]">Fluency &amp; Progress Dashboard</div><div class="text-[10px] text-slate-500">7-day XP, CEFR mastery &amp; skill balance</div></div></div>
             <span class="text-xs font-extrabold text-[#5b34cd]">Open →</span>
@@ -1182,7 +1405,7 @@
       <div class="sheet-up w-full bg-[#fcfbf5] rounded-t-3xl p-4 pb-6 space-y-3.5 max-h-[86%] overflow-y-auto no-scrollbar shadow-2xl border-t border-[#e6e3da]">
         <div class="w-10 h-1 rounded-full bg-slate-300 mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-[#232433]">Settings &amp; Backup <span class="ml-1 px-1.5 py-0.5 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[9px] font-black align-middle">v12</span></h3>
+          <h3 class="text-sm font-extrabold text-[#232433]">Settings &amp; Backup <span class="ml-1 px-1.5 py-0.5 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[9px] font-black align-middle">v13</span></h3>
           <button id="close-settings-btn" type="button" class="w-8 h-8 rounded-full bg-white border border-[#e6e3da] text-slate-600 text-base font-bold">&times;</button>
         </div>
 
@@ -2341,14 +2564,14 @@
     function switchTab(tab) {
       if (tab !== "speak") { stopMic("Tap mic below"); stopRec(); stopShadowing(); }
       playSfx("tap");
-      ["home", "daily", "practice", "speak", "favorites", "roleplay", "mistakes", "stats", "blitz", "roadmap", "placement", "build", "stories", "grammar", "native", "library"].forEach(k => {
+      ["home", "daily", "practice", "speak", "favorites", "roleplay", "mistakes", "stats", "blitz", "roadmap", "placement", "numbers", "realworld", "commute", "sentences", "build", "stories", "grammar", "native", "library"].forEach(k => {
         const v = document.getElementById(`view-${k}`);
         if (!v) return;
         if (k === tab) {
           v.classList.remove("hidden"); v.classList.remove("view-in"); void v.offsetWidth; v.classList.add("view-in");
         } else v.classList.add("hidden");
       });
-      const navKey = ["daily", "practice", "speak", "favorites", "roleplay", "mistakes", "stats", "blitz", "roadmap", "placement", "build"].includes(tab) ? "home" : tab;
+      const navKey = ["daily", "practice", "speak", "favorites", "roleplay", "mistakes", "stats", "blitz", "roadmap", "placement", "numbers", "realworld", "commute", "sentences", "build"].includes(tab) ? "home" : tab;
       document.querySelectorAll(".nav-tab").forEach(b => {
         const active = b.dataset.tab === navKey;
         b.className = active
@@ -2365,6 +2588,10 @@
       if (tab === "blitz") renderBlitzLobby(); else stopBlitzTimer();
       if (tab === "roadmap") renderRoadmap();
       if (tab === "placement") startPlacementTest();
+      if (tab === "numbers") renderNumbersStage();
+      if (tab === "realworld") renderRealWorldReads();
+      if (tab === "commute") renderCommuteCard(); else stopCommuteLoop();
+      if (tab === "home") updateSmartCoachAndMissions();
       if (tab === "build") { renderSentenceBuilder(); renderSentenceFormulas(); }
       if (tab === "stories") renderStories();
       if (tab === "grammar") renderGrammar();
@@ -3029,6 +3256,328 @@
 
 
 
+
+    // =========================================================================
+    // TÜRKÇEPRO v13 IMMERSION ENGINE (Numbers/Prices/Time, Real-World Reads,
+    // Commute Audio Playlist, Roleplay Mic Check, Smart Coach & Weekly Missions)
+    // =========================================================================
+    // ---- 1. NUMBERS, PRICES & TIME EAR TRAINER ----
+    const PRICE_DRILLS = [
+      { tr: "Yirmi beş lira", num: "25 ₺", opts: ["15 ₺", "25 ₺", "35 ₺", "52 ₺"], tip: "yirmi (20) + beş (5)" },
+      { tr: "Kırk beş lira", num: "45 ₺", opts: ["45 ₺", "54 ₺", "65 ₺", "14 ₺"], tip: "kırk (40) + beş (5)" },
+      { tr: "Yetmiş lira", num: "70 ₺", opts: ["60 ₺", "70 ₺", "80 ₺", "17 ₺"], tip: "yetmiş = 70 (altmış = 60)" },
+      { tr: "Doksan beş lira", num: "95 ₺", opts: ["85 ₺", "95 ₺", "59 ₺", "195 ₺"], tip: "doksan (90) + beş (5)" },
+      { tr: "Yüz yirmi lira", num: "120 ₺", opts: ["112 ₺", "120 ₺", "210 ₺", "102 ₺"], tip: "yüz (100) + yirmi (20)" },
+      { tr: "Yüz elli lira", num: "150 ₺", opts: ["115 ₺", "150 ₺", "510 ₺", "105 ₺"], tip: "yüz (100) + elli (50)" },
+      { tr: "İki yüz kırk lira", num: "240 ₺", opts: ["240 ₺", "420 ₺", "214 ₺", "340 ₺"], tip: "iki yüz (200) + kırk (40)" },
+      { tr: "Üç yüz seksen lira", num: "380 ₺", opts: ["360 ₺", "380 ₺", "830 ₺", "318 ₺"], tip: "üç yüz (300) + seksen (80)" },
+      { tr: "Dört yüz elli lira", num: "450 ₺", opts: ["450 ₺", "540 ₺", "415 ₺", "405 ₺"], tip: "dört yüz (400) + elli (50)" },
+      { tr: "Altı yüz yetmiş beş lira", num: "675 ₺", opts: ["675 ₺", "765 ₺", "657 ₺", "575 ₺"], tip: "altı yüz (600) + yetmiş (70) + beş (5)" },
+      { tr: "Bin iki yüz lira", num: "1.200 ₺", opts: ["1.020 ₺", "1.200 ₺", "2.100 ₺", "1.500 ₺"], tip: "bin (1000) + iki yüz (200)" },
+      { tr: "İki bin beş yüz lira", num: "2.500 ₺", opts: ["2.050 ₺", "2.500 ₺", "5.200 ₺", "1.500 ₺"], tip: "iki bin (2000) + beş yüz (500)" }
+    ];
+    const TIME_DRILLS = [
+      { tr: "Saat üç buçuk", ans: "03:30", opts: ["03:15", "03:30", "03:45", "02:30"], tip: "buçuk = half past (:30)" },
+      { tr: "Saat beşe çeyrek var", ans: "04:45", opts: ["05:15", "04:45", "05:45", "04:15"], tip: "-e çeyrek var = quarter TO the hour" },
+      { tr: "Saat yediyi çeyrek geçiyor", ans: "07:15", opts: ["07:15", "06:45", "07:30", "07:45"], tip: "-i çeyrek geçiyor = quarter PAST the hour" },
+      { tr: "Saat dokuza on var", ans: "08:50", opts: ["09:10", "08:50", "09:50", "08:10"], tip: "dokuza on var = 10 minutes TO 9" },
+      { tr: "Saat ikiyi yirmi geçiyor", ans: "02:20", opts: ["02:20", "01:40", "02:40", "12:20"], tip: "ikiyi yirmi geçiyor = 20 PAST 2" },
+      { tr: "Saat on bir buçuk", ans: "11:30", opts: ["10:30", "11:30", "11:15", "11:45"], tip: "on bir (11) + buçuk (:30)" },
+      { tr: "Saat altıyı beş geçiyor", ans: "06:05", opts: ["05:55", "06:05", "06:50", "06:15"], tip: "altıyı beş geçiyor = 5 past 6" },
+      { tr: "Saat sekize yirmi var", ans: "07:40", opts: ["08:20", "07:40", "07:20", "08:40"], tip: "sekize yirmi var = 20 TO 8" }
+    ];
+    const NUM_CHEAT = [
+      ["1–10", "bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz, on"],
+      ["20–90", "yirmi (20), otuz (30), kırk (40), elli (50), altmış (60), yetmiş (70), seksen (80), doksan (90)"],
+      ["100 / 1000", "yüz (100), beş yüz (500), bin (1.000)"],
+      ["Half & Quarter", "buçuk (:30), çeyrek geçiyor (:15), çeyrek var (:45)"],
+      ["Days", "Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar"]
+    ];
+    let numMode = "price", numScore = 0;
+
+    function renderNumbersStage() {
+      const stage = document.getElementById("numbers-stage");
+      if (!stage) return;
+      ["price", "time", "ref"].forEach(k => {
+        const b = document.getElementById(`num-tab-${k}`);
+        if (b) b.className = numMode === k ? "py-1.5 rounded-full bg-[#3b3c53] text-white transition" : "py-1.5 rounded-full text-slate-600 transition";
+      });
+      if (numMode === "ref") {
+        stage.innerHTML = NUM_CHEAT.map(([k, v]) => `<div class="matte-card rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div><div class="text-[10px] font-extrabold text-[#5b34cd]">${k}</div><div class="text-xs font-bold text-[#232433] mt-0.5 leading-snug">${v}</div></div>
+          <button data-tr="${v.replace(/\([^)]*\)/g,'')}" type="button" class="num-ref-aud w-8 h-8 rounded-full bg-[#f4eff9] text-[#5b34cd] text-xs shrink-0">🔊</button>
+        </div>`).join("");
+        stage.querySelectorAll(".num-ref-aud").forEach(b => b.addEventListener("click", () => speakTurkish(b.dataset.tr, 0.85)));
+        return;
+      }
+      const pool = numMode === "price" ? PRICE_DRILLS : TIME_DRILLS;
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      const ans = numMode === "price" ? item.num : item.ans;
+      const opts = shuffle([...item.opts]);
+      stage.innerHTML = `<div class="matte-lilac rounded-3xl p-5 text-center space-y-2.5">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#5b34cd]">${numMode === "price" ? "🎧 Hear the Istanbul Price" : "🎧 Hear the Turkish Time"}</div>
+        <div class="flex justify-center gap-2">
+          <button id="num-play-btn" type="button" class="px-5 py-2.5 rounded-full bg-[#5b34cd] text-white text-xs font-extrabold active:scale-95 transition">🔊 Play Audio</button>
+          <button id="num-slow-btn" type="button" class="px-3.5 py-2.5 rounded-full bg-white text-slate-700 text-xs font-extrabold">🐢 Slow</button>
+        </div>
+        <div id="num-reveal" class="hidden text-sm font-extrabold text-[#232433] pt-1">${item.tr} <span class="text-xs font-semibold text-emerald-800">(${item.tip})</span></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        ${opts.map(o => `<button data-ok="${o === ans ? "1" : "0"}" type="button" class="num-opt py-4 rounded-2xl bg-white border border-[#e6e3da] text-base font-black text-[#232433] active:scale-95 transition">${o}</button>`).join("")}
+      </div>
+      <button id="num-next-btn" type="button" class="hidden w-full py-3 rounded-2xl bg-[#3b3c53] text-white text-xs font-extrabold">Next Prompt →</button>`;
+      document.getElementById("num-play-btn").addEventListener("click", () => speakTurkish(item.tr));
+      document.getElementById("num-slow-btn").addEventListener("click", () => speakTurkish(item.tr, 0.72));
+      document.getElementById("num-next-btn").addEventListener("click", renderNumbersStage);
+      stage.querySelectorAll(".num-opt").forEach(b => b.addEventListener("click", () => {
+        if (b.disabled) return;
+        stage.querySelectorAll(".num-opt").forEach(x => x.disabled = true);
+        const ok = b.dataset.ok === "1";
+        if (ok) {
+          numScore++; addXP(8); bumpSkill("listen", 3); playSfx("ok");
+          b.className = "num-opt py-4 rounded-2xl bg-[#eef6ef] border-2 border-[#99d0be] text-base font-black text-emerald-900";
+          const sp = document.getElementById("num-score-pill"); if (sp) sp.textContent = `${numScore} ✓`;
+        } else {
+          playSfx("bad");
+          b.className = "num-opt py-4 rounded-2xl bg-[#fdf0f2] border-2 border-[#f6c9ce] text-base font-black text-rose-900";
+        }
+        document.getElementById("num-reveal").classList.remove("hidden");
+        document.getElementById("num-next-btn").classList.remove("hidden");
+      }));
+      speakTurkish(item.tr);
+    }
+
+    // ---- 2. REAL-WORLD ISTANBUL MICRO-READS ----
+    const REALWORLD_CARDS = [
+      {
+        id: "rw1", tag: "☕ Café Menu", title: "Moda Kahve Evi",
+        tr: "Türk Kahvesi: 85 TL · Filtre Kahve: 110 TL · Taze Demleme Çay: 35 TL · Serpme Kahvaltı (2 Kişilik): 650 TL · Kart geçerlidir, servis fiyata dahildir.",
+        en: "Turkish Coffee: 85 TL · Filter Coffee: 110 TL · Fresh Brewed Tea: 35 TL · Spread Breakfast (for 2): 650 TL · Cards accepted, service included.",
+        q: "Is service included in the menu prices?", opts: ["No, cash tip required", "Yes, included", "Only for breakfast"], ans: 1
+      },
+      {
+        id: "rw2", tag: "💬 WhatsApp", title: "Message from Deniz",
+        tr: "Slm! Trafik bayağı yoğun, 10 dk geç kalacağım. İstersen sen masayı kap, gelince hemen sipariş veririz. Görüşürüz!",
+        en: "Hi! Traffic is pretty heavy, I'll be 10 min late. Grab a table if you want, we'll order as soon as I arrive. See you!",
+        q: "Why will Deniz be 10 minutes late?", opts: ["Missed the ferry", "Heavy traffic", "Still at work"], ans: 1
+      },
+      {
+        id: "rw3", tag: "🚇 Metro", title: "M2 Yenikapı Announcement",
+        tr: "Sayın yolcularımız, gelecek istasyon Taksim. İnecek yolcularımızın kapılara yaklaşmaları rica olunur. Lütfen kapıların kapanmasına engel olmayınız.",
+        en: "Dear passengers, next station is Taksim. Exiting passengers please approach the doors. Please do not block the closing doors.",
+        q: "Which station is coming up next?", opts: ["Kadıköy", "Taksim", "Beşiktaş"], ans: 1
+      },
+      {
+        id: "rw4", tag: "📦 Delivery SMS", title: "Kargo Bildirimi",
+        tr: "Sayın müşterimiz, gönderiniz bugün dağıtıma çıkmıştır. Teslimat kodunuz: 4829. Adreste olmazsanız komşuya bırakabiliriz.",
+        en: "Dear customer, your shipment is out for delivery today. Delivery code: 4829. If you're not at the address we can leave it with a neighbor.",
+        q: "What happens if you're not home?", opts: ["Returned immediately", "Can be left with a neighbor", "Extra fee charged"], ans: 1
+      },
+      {
+        id: "rw5", tag: "🏪 Street Signs", title: "10 Everyday Istanbul Signs",
+        signs: [
+          ["İndirim", "Sale / Discount"], ["Nöbetçi Eczane", "24h On-Duty Pharmacy"],
+          ["Açık / Kapalı", "Open / Closed"], ["Kart Geçerlidir", "Cards Accepted"],
+          ["Çıkış / Giriş", "Exit / Entrance"], ["Kiralık", "For Rent"],
+          ["Sigara İçilmez", "No Smoking"], ["Ücretsiz Wi-Fi", "Free Wi-Fi"],
+          ["Taze Çay", "Fresh Tea"], ["Lütfen Kapıyı Kapatınız", "Please Close the Door"]
+        ]
+      }
+    ];
+    let rwShowEn = true;
+
+    function renderRealWorldReads() {
+      const box = document.getElementById("realworld-list");
+      if (!box) return;
+      box.innerHTML = REALWORLD_CARDS.map(item => {
+        if (item.signs) {
+          return `<div class="matte-card rounded-3xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded-full bg-[#fcf4df] text-[#232433] text-[10px] font-extrabold">${item.tag}</span><span class="text-xs font-extrabold text-[#232433]">${item.title}</span></div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${item.signs.map(([tr, en]) => `<button data-tr="${tr}" type="button" class="rw-sign p-2 rounded-xl bg-[#fcfbf5] border border-[#ece9e0] text-left active:scale-95 transition">
+                <div class="flex items-center justify-between gap-1"><span class="text-[11px] font-extrabold text-[#232433]">${tr}</span><span class="text-[10px] text-[#5b34cd]">🔊</span></div>
+                ${rwShowEn ? `<div class="text-[10px] text-slate-500">${en}</div>` : ""}
+              </button>`).join("")}
+            </div>
+          </div>`;
+        }
+        return `<div class="matte-card rounded-3xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div><span class="px-2 py-0.5 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[10px] font-extrabold">${item.tag}</span> <span class="text-xs font-extrabold text-[#232433] ml-1">${item.title}</span></div>
+            <button data-tr="${item.tr.replace(/"/g,'&quot;')}" type="button" class="rw-aud px-2.5 py-1 rounded-full bg-[#5b34cd] text-white text-[10px] font-extrabold shrink-0">🔊 Listen</button>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-[#fcfbf5] border border-[#ece9e0] text-xs font-bold text-[#232433] leading-relaxed">${item.tr}</div>
+          ${rwShowEn ? `<div class="text-[11px] text-slate-600 leading-snug px-1">${item.en}</div>` : ""}
+          <div class="pt-1 border-t border-[#ece9e0] space-y-1.5">
+            <div class="text-[10px] font-extrabold text-[#5b34cd]">Quick Check: ${item.q}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${item.opts.map((o, i) => `<button data-ok="${i === item.ans ? "1" : "0"}" type="button" class="rw-q-opt px-2.5 py-1 rounded-full bg-white border border-[#e6e3da] text-[10px] font-bold text-[#232433]">${o}</button>`).join("")}
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+      box.querySelectorAll(".rw-aud, .rw-sign").forEach(b => b.addEventListener("click", () => speakTurkish(b.dataset.tr)));
+      box.querySelectorAll(".rw-q-opt").forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.ok === "1";
+        b.className = ok ? "rw-q-opt px-2.5 py-1 rounded-full bg-[#99d0be] text-[#232433] text-[10px] font-extrabold" : "rw-q-opt px-2.5 py-1 rounded-full bg-[#f6c9ce] text-[#232433] text-[10px] font-bold";
+        playSfx(ok ? "ok" : "bad");
+        if (ok) { addXP(10); bumpSkill("listen", 3); bumpMission("extra", 1); }
+      }));
+    }
+
+    // ---- 3. COMMUTE / GYM EYES-FREE AUDIO PLAYLIST ----
+    let cmSource = "DailyTalk", cmIdx = 0, cmPlaying = false, cmToken = 0, cmTimer = null;
+    function getCommutePool() {
+      if (cmSource === "mistakes") {
+        const list = Object.keys(mistakesMap).map(id => vocabData.find(c => c.id === id)).filter(Boolean);
+        return list.length ? list : vocabData.filter(c => c.level === "DailyTalk");
+      }
+      if (cmSource === "favs") {
+        const list = [...customCards, ...vocabData.filter(c => favSet.has(c.id))];
+        return list.length ? list : vocabData.filter(c => c.level === "DailyTalk");
+      }
+      const list = vocabData.filter(c => c.level === cmSource);
+      return list.length ? list : vocabData.slice(0, 30);
+    }
+    function renderCommuteCard() {
+      const pool = getCommutePool();
+      const c = pool[((cmIdx % pool.length) + pool.length) % pool.length];
+      if (!c) return;
+      document.getElementById("cm-counter-pill").textContent = `${(((cmIdx % pool.length) + pool.length) % pool.length) + 1} / ${pool.length}`;
+      document.getElementById("cm-tr").textContent = c.tr;
+      document.getElementById("cm-ph").textContent = c.ph;
+      document.getElementById("cm-en").textContent = c.en;
+      document.getElementById("cm-ex").textContent = c.exTr ? `“${c.exTr}”` : "";
+    }
+    function stopCommuteLoop() {
+      cmPlaying = false; cmToken++;
+      if (cmTimer) { clearTimeout(cmTimer); cmTimer = null; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const b = document.getElementById("cm-play-btn");
+      if (b) b.textContent = "▶ Start Commute Loop";
+      const ph = document.getElementById("cm-phase-badge");
+      if (ph) ph.textContent = "Paused";
+    }
+    function runCommuteCycle() {
+      if (!cmPlaying || !("speechSynthesis" in window)) return;
+      const tk = ++cmToken;
+      const pool = getCommutePool();
+      const c = pool[((cmIdx % pool.length) + pool.length) % pool.length];
+      renderCommuteCard();
+      const ph = document.getElementById("cm-phase-badge");
+      function say(text, lang, rate, nextFn) {
+        if (tk !== cmToken || !cmPlaying) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang; u.rate = rate;
+        if (lang === "tr-TR") { turkishVoice = pickBestTurkishVoice(); if (turkishVoice) u.voice = turkishVoice; }
+        window._activeSpeechUtterance = u;
+        let done = false;
+        function fin() { if (done || tk !== cmToken || !cmPlaying) return; done = true; nextFn(); }
+        u.onend = fin; u.onerror = fin;
+        cmTimer = setTimeout(fin, Math.max(2200, text.length * 100 + 1200));
+        setTimeout(() => { if (tk === cmToken && cmPlaying) try { window.speechSynthesis.speak(u); } catch (_) { fin(); } }, 30);
+      }
+      if (ph) ph.textContent = "🔊 Step 1: Listen (Turkish)";
+      say(c.tr, "tr-TR", defaultVoiceRate, () => {
+        if (ph) ph.textContent = "🗣️ Step 2: Repeat Aloud...";
+        cmTimer = setTimeout(() => {
+          if (ph) ph.textContent = "🇬🇧 Step 3: English Meaning";
+          say(c.en, "en-US", 0.95, () => {
+            if (ph) ph.textContent = "🔊 Step 4: Native Reinforce";
+            say(c.tr, "tr-TR", defaultVoiceRate, () => {
+              cmTimer = setTimeout(() => { cmIdx++; runCommuteCycle(); }, 900);
+            });
+          });
+        }, 2000);
+      });
+    }
+
+    // ---- 4. ROLEPLAY SPOKEN REPLY CHECK ----
+    function runRoleplayMicCheck(targetTr) {
+      const fb = document.getElementById("rp-mic-fb");
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (fb) {
+          fb.classList.remove("hidden");
+          fb.innerHTML = `<div class="font-bold text-slate-600">Live mic recognition isn't available in this browser view — tap <strong>🔊 Hear</strong> and shadow aloud!</div>`;
+        }
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "tr-TR"; rec.interimResults = false; rec.maxAlternatives = 1;
+      if (fb) { fb.classList.remove("hidden"); fb.innerHTML = `<div class="font-extrabold text-[#5b34cd]">🎙️ Listening... Say your Turkish reply now!</div>`; }
+      rec.onresult = e => {
+        const heard = (e.results[0] && e.results[0][0] && e.results[0][0].transcript) || "";
+        addXP(8); bumpSkill("speak", 4); playSfx("ok");
+        if (fb) {
+          fb.innerHTML = `<div class="font-extrabold text-emerald-800">You said: "${heard}" (+8 Speaking XP)</div><div class="text-[10px] text-slate-500">Tap any amber/red word to hear slowly:</div>${buildWordDiffHtml(heard, targetTr)}`;
+          wireWordDiffClicks(fb);
+        }
+      };
+      rec.onerror = () => { if (fb) fb.innerHTML = `<div class="text-rose-700 font-bold">Mic couldn't hear clearly — try again or tap 🔊 Hear.</div>`; };
+      try { rec.start(); } catch (_) {}
+    }
+
+    // ---- 5. SMART COACH & WEEKLY MISSIONS (WITH STREAK FREEZE) ----
+    let missionsState = { week: "", rp: 0, cards: 0, extra: 0, freezes: 1 };
+    function weekKey() {
+      const d = new Date();
+      const jan1 = new Date(d.getFullYear(), 0, 1);
+      const wk = Math.ceil((((d - jan1) / 86400000) + jan1.getDay() + 1) / 7);
+      return `${d.getFullYear()}-W${wk}`;
+    }
+    function loadMissions() {
+      const wk = weekKey();
+      try {
+        const saved = JSON.parse(localStorage.getItem("tr_missions_v13") || "{}");
+        if (saved.week === wk) missionsState = Object.assign({ week: wk, rp: 0, cards: 0, extra: 0, freezes: 1 }, saved);
+        else missionsState = { week: wk, rp: 0, cards: 0, extra: 0, freezes: 1 };
+      } catch (_) { missionsState = { week: wk, rp: 0, cards: 0, extra: 0, freezes: 1 }; }
+      updateSmartCoachAndMissions();
+    }
+    function saveMissions() { try { localStorage.setItem("tr_missions_v13", JSON.stringify(missionsState)); } catch (_) {} }
+    function bumpMission(k, n) {
+      missionsState[k] = (missionsState[k] || 0) + n;
+      saveMissions();
+      updateSmartCoachAndMissions();
+    }
+
+    let coachAction = () => { switchTab("practice"); setPracticeSub("listen"); };
+    function updateSmartCoachAndMissions() {
+      const tipEl = document.getElementById("coach-tip-text");
+      const frEl = document.getElementById("streak-freeze-pill");
+      const mRow = document.getElementById("weekly-missions-row");
+      if (frEl) frEl.textContent = `❄️ ${missionsState.freezes} Freeze`;
+      if (tipEl) {
+        const mkCount = Object.keys(mistakesMap).length;
+        if (mkCount >= 3) {
+          tipEl.textContent = `You have ${mkCount} weak words in Mistakes Bank — clear them in 2 mins!`;
+          coachAction = () => switchTab("mistakes");
+        } else {
+          const entries = [
+            { k: "listen", v: skillScores.listen || 0, txt: "Ear training is your fastest fluency lever — try Blind Listening!", fn: () => { switchTab("practice"); setPracticeSub("listen"); } },
+            { k: "speak", v: skillScores.speak || 0, txt: "Practice natural Istanbul replies in a 2-min Live Roleplay!", fn: () => switchTab("roleplay") },
+            { k: "grammar", v: skillScores.grammar || 0, txt: "Lock in Turkish endings with 5 quick Verb Lab or Suffix drills!", fn: () => { switchTab("practice"); drillMode = "verbs"; setPracticeSub("drills"); } },
+            { k: "vocab", v: skillScores.vocab || 0, txt: "Review today's SRS cards or try a 60-Second Fluency Blitz!", fn: () => switchTab("blitz") }
+          ].sort((a, b) => a.v - b.v);
+          tipEl.textContent = entries[0].txt;
+          coachAction = entries[0].fn;
+        }
+      }
+      if (mRow) {
+        const items = [
+          { lbl: "🎭 Roleplay", cur: Math.min(1, missionsState.rp || 0), max: 1 },
+          { lbl: "📚 10 Cards", cur: Math.min(10, missionsState.cards || 0), max: 10 },
+          { lbl: "⚡ Blitz/Read", cur: Math.min(1, missionsState.extra || 0), max: 1 }
+        ];
+        mRow.innerHTML = items.map(it => {
+          const done = it.cur >= it.max;
+          return `<div class="px-2 py-1 rounded-xl text-center ${done ? "bg-[#eef6ef] text-emerald-900" : "bg-[#fcfbf5] text-slate-600 border border-[#ece9e0]"}">${done ? "✓ " : ""}${it.lbl} ${it.cur}/${it.max}</div>`;
+        }).join("");
+      }
+    }
+
     // =========================================================================
     // TÜRKÇEPRO v12 PRO ENGINE (Guided A1-C2 Roadmap, 2-Min Placement Test,
     // Word-by-Word Speaking Diff, Night Study Mode, Printable Study Sheet)
@@ -3410,7 +3959,7 @@
             loadBlitzBest();
           }
           const xpEarn = Math.max(10, Math.round(blitzScore / 4));
-          addXP(xpEarn); bumpSkill("vocab", 8); playSfx("win"); burstConfetti(30);
+          addXP(xpEarn); bumpSkill("vocab", 8); if (typeof bumpMission === "function") bumpMission("extra", 1); playSfx("win"); burstConfetti(30);
           st.innerHTML = `<div class="matte-mint rounded-3xl p-6 text-center space-y-3 my-auto">
             <div class="text-4xl">${isNewBest ? "🏆" : "⚡"}</div>
             <div class="text-xl font-extrabold text-[#232433]">${isNewBest ? "New High Score!" : "Time's Up!"}</div>
@@ -4022,7 +4571,7 @@
       const stage = document.getElementById("rp-stage");
       if (!activeRp || !stage) return;
       if (rpTurnIdx >= activeRp.turns.length) {
-        addXP(30); bumpSkill("speak", 10); playSfx("win"); burstConfetti(28);
+        addXP(30); bumpSkill("speak", 10); if (typeof bumpMission === "function") bumpMission("rp", 1); playSfx("win"); burstConfetti(28);
         stage.innerHTML = `<div class="matte-mint rounded-3xl p-5 text-center space-y-3 my-auto">
           <div class="text-4xl">${activeRp.emoji}</div>
           <div class="text-lg font-extrabold text-[#232433]">${activeRp.title} Complete!</div>
@@ -4064,8 +4613,10 @@
           </button>`).join("")}
         </div>
         <div id="rp-fb" class="hidden rounded-2xl p-3 text-xs space-y-1.5"></div>
-        <div id="rp-actions" class="hidden flex gap-2">
-          <button id="rp-say-reply" type="button" class="px-3.5 py-2.5 rounded-2xl bg-white border border-[#d5d2e9] text-[#5b34cd] text-xs font-extrabold">🔊 Hear Reply</button>
+        <div id="rp-mic-fb" class="hidden rounded-2xl p-3 bg-white border border-[#d5d2e9] text-xs space-y-1"></div>
+        <div id="rp-actions" class="hidden flex gap-1.5">
+          <button id="rp-say-reply" type="button" class="px-3 py-2.5 rounded-2xl bg-white border border-[#d5d2e9] text-[#5b34cd] text-[11px] font-extrabold">🔊 Hear</button>
+          <button id="rp-mic-btn" type="button" class="px-3 py-2.5 rounded-2xl bg-[#eef6ef] border border-[#99d0be] text-emerald-900 text-[11px] font-extrabold">🎤 Say It</button>
           <button id="rp-next-btn" type="button" class="flex-1 py-2.5 rounded-2xl bg-[#3b3c53] text-white text-xs font-extrabold">Continue →</button>
         </div>`;
       document.getElementById("rp-exit-btn").addEventListener("click", renderRoleplayPicker);
@@ -4098,6 +4649,10 @@
         speakTurkish(pick.tr, rpRate);
       }));
       document.getElementById("rp-say-reply").addEventListener("click", () => { if (chosenTr) speakTurkish(chosenTr, rpRate); });
+      document.getElementById("rp-mic-btn").addEventListener("click", () => {
+        if (!chosenTr) return;
+        runRoleplayMicCheck(chosenTr);
+      });
       document.getElementById("rp-next-btn").addEventListener("click", () => { rpTurnIdx++; renderRoleplayTurn(); });
       speakTurkish(turn.tr, rpRate);
     }
@@ -4472,8 +5027,8 @@
       document.getElementById("prev-btn").addEventListener("click", () => { cardIdx = (cardIdx - 1 + activeCards.length) % activeCards.length; renderCard(); playSfx("tap"); });
       document.getElementById("next-btn").addEventListener("click", () => { cardIdx = (cardIdx + 1) % activeCards.length; renderCard(); playSfx("tap"); });
       document.getElementById("review-btn").addEventListener("click", () => { const cc = activeCards[cardIdx]; rateCardSRS(cc.id, 1); recordMistake(cc.id); cardIdx = (cardIdx + 1) % activeCards.length; renderCard(); playSfx("tap"); });
-      document.getElementById("know-btn").addEventListener("click", () => { const cc = activeCards[cardIdx]; rateCardSRS(cc.id, 3); clearMistakeHit(cc.id); bumpSkill("vocab", 2); addXP(5); playSfx("ok"); cardIdx = (cardIdx + 1) % activeCards.length; renderCard(); });
-      document.getElementById("easy-btn").addEventListener("click", () => { const cc = activeCards[cardIdx]; rateCardSRS(cc.id, 5); clearMistakeHit(cc.id); bumpSkill("vocab", 3); addXP(8); playSfx("ok"); cardIdx = (cardIdx + 1) % activeCards.length; renderCard(); });
+      document.getElementById("know-btn").addEventListener("click", () => { const cc = activeCards[cardIdx]; rateCardSRS(cc.id, 3); clearMistakeHit(cc.id); bumpSkill("vocab", 2); if (typeof bumpMission === "function") bumpMission("cards", 1); addXP(5); playSfx("ok"); cardIdx = (cardIdx + 1) % activeCards.length; renderCard(); });
+      document.getElementById("easy-btn").addEventListener("click", () => { const cc = activeCards[cardIdx]; rateCardSRS(cc.id, 5); clearMistakeHit(cc.id); bumpSkill("vocab", 3); if (typeof bumpMission === "function") bumpMission("cards", 1); addXP(8); playSfx("ok"); cardIdx = (cardIdx + 1) % activeCards.length; renderCard(); });
 
       let sx = 0;
       const sz = document.getElementById("card-swipe-zone");
@@ -4629,6 +5184,28 @@
         if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
         showToast("Backup code copied!");
       });
+      // v13 Immersion Init & Listeners
+      loadMissions();
+      document.getElementById("coach-go-btn").addEventListener("click", () => { if (coachAction) coachAction(); });
+      document.getElementById("ql-numbers-btn").addEventListener("click", () => { closeToolsSheet(); switchTab("numbers"); });
+      document.getElementById("ql-realworld-btn").addEventListener("click", () => { closeToolsSheet(); switchTab("realworld"); });
+      document.getElementById("ql-commute-btn").addEventListener("click", () => { closeToolsSheet(); switchTab("commute"); });
+      document.getElementById("num-tab-price").addEventListener("click", () => { numMode = "price"; renderNumbersStage(); });
+      document.getElementById("num-tab-time").addEventListener("click", () => { numMode = "time"; renderNumbersStage(); });
+      document.getElementById("num-tab-ref").addEventListener("click", () => { numMode = "ref"; renderNumbersStage(); });
+      document.getElementById("rw-en-toggle").addEventListener("click", e => { rwShowEn = !rwShowEn; e.target.textContent = rwShowEn ? "Hide EN" : "Show EN"; renderRealWorldReads(); });
+      document.querySelectorAll(".cm-src-btn").forEach(b => b.addEventListener("click", () => {
+        stopCommuteLoop();
+        cmSource = b.dataset.cmsrc; cmIdx = 0;
+        document.querySelectorAll(".cm-src-btn").forEach(x => x.className = x === b ? "cm-src-btn shrink-0 px-3 py-1.5 rounded-full bg-[#5b34cd] text-white text-[10px] font-extrabold" : "cm-src-btn shrink-0 px-3 py-1.5 rounded-full bg-white border border-[#e6e3da] text-slate-700 text-[10px] font-bold");
+        renderCommuteCard();
+      }));
+      document.getElementById("cm-play-btn").addEventListener("click", () => {
+        if (cmPlaying) { stopCommuteLoop(); }
+        else { cmPlaying = true; document.getElementById("cm-play-btn").textContent = "❚❚ Pause Commute Loop"; runCommuteCycle(); }
+      });
+      document.getElementById("cm-prev-btn").addEventListener("click", () => { cmIdx--; renderCommuteCard(); });
+      document.getElementById("cm-next-btn").addEventListener("click", () => { cmIdx++; renderCommuteCard(); });
       // v12 Pro Init & Listeners
       loadV12State();
       function closeToolsSheet() { const o = document.getElementById("tools-sheet-overlay"); if (o) o.classList.add("hidden"); }
@@ -4779,6 +5356,633 @@
         try { restoreBackupPayload(raw); } catch (_) { showToast("Invalid backup code"); }
       });
     });
+  
+    // ==================================================================
+    // v14.1 ENGINE: SELECT & TRANSLATE EVERYWHERE, SUFFIX ANATOMY,
+    // 2-WAY FLASHCARDS (EN -> TR), SENTENCE BUILDER STUDIO, HISTORY
+    // ==================================================================
+    let tapWordMode = true;
+    try {
+      const savedTap = localStorage.getItem("tp_tap_word_mode");
+      if (savedTap !== null) tapWordMode = savedTap === "1";
+    } catch (_) {}
+
+    let cardReverseMode = false;
+    try { cardReverseMode = localStorage.getItem("tp_card_reverse") === "1"; } catch (_) {}
+
+    let trHistory = [];
+    try { trHistory = JSON.parse(localStorage.getItem("tp_tr_history") || "[]") || []; } catch (_) { trHistory = []; }
+
+    const selTranslateCache = {};
+    let selCurrentText = "";
+    let selCurrentDir = "tr-en";
+    let selCurrentMeaning = "";
+    let selCurrentExTr = "";
+    let selDebounceTimer = null;
+
+    function updateTapWordUI() {
+      document.body.classList.toggle("tap-word-on", tapWordMode);
+      const btn = document.getElementById("toggle-tap-word-btn");
+      if (btn) {
+        btn.classList.toggle("tap-mode-pill-on", tapWordMode);
+        btn.title = tapWordMode
+          ? "Tap-to-Translate ON: tap or highlight any word anywhere"
+          : "Tap-to-Translate OFF (highlight or double-tap any word to translate)";
+      }
+    }
+
+    function toggleTapWordMode() {
+      tapWordMode = !tapWordMode;
+      try { localStorage.setItem("tp_tap_word_mode", tapWordMode ? "1" : "0"); } catch (_) {}
+      updateTapWordUI();
+      showToast(tapWordMode ? "👆 Tap any word anywhere to translate!" : "Highlight or double-tap any word to translate");
+    }
+
+    function normalizeTrKey(s) {
+      return (s || "").toLowerCase()
+        .replace(/[.,!?;:"'()\[\]«»“”‘’…—–₺$€]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function looksLikeTurkish(text) {
+      const t = (text || "").trim();
+      if (!t) return true;
+      if (/[çğıöşüÇĞİÖŞÜ]/.test(t)) return true;
+      const clean = normalizeTrKey(t);
+      if (typeof vocabData !== "undefined" && vocabData.some(c => normalizeTrKey(c.tr) === clean)) return true;
+      if (typeof vocabData !== "undefined" && vocabData.some(c => normalizeTrKey(c.en) === clean)) return false;
+      const trHints = /\b(ve|bir|bu|ne|ben|sen|biz|siz|var|yok|ama|için|ile|gibi|çok|daha|nasıl|nerede|merhaba|teşekkür|evet|hayır|lütfen|istiyorum|gidiyorum|geliyorum)\b/i;
+      if (trHints.test(clean)) return true;
+      const enHints = /\b(the|and|is|are|was|were|have|has|with|from|this|that|you|your|please|thank|hello|where|what|how|can|will|would|could|want|need|order|table|water|coffee)\b/i;
+      if (enHints.test(clean)) return false;
+      return true;
+    }
+
+    const TR_SUFFIX_RULES = [
+      { re: /(ler|lar)$/, label: "plural (-ler/-lar)" },
+      { re: /(de|da|te|ta)$/, label: "in/at/on (-de/-da)" },
+      { re: /(den|dan|ten|tan)$/, label: "from (-den/-dan)" },
+      { re: /(im|ım|um|üm)$/, label: "my / I am (-im)" },
+      { re: /(in|ın|un|ün)$/, label: "your / of (-in)" },
+      { re: /(miz|mız|muz|müz)$/, label: "our (-miz)" },
+      { re: /(niz|nız|nuz|nüz)$/, label: "your pl. (-niz)" },
+      { re: /(iyor|ıyor|uyor|üyor)$/, label: "present (-iyor)" },
+      { re: /(ecek|acak|eceğ|acağ)$/, label: "future (-ecek)" },
+      { re: /(di|dı|du|dü|ti|tı|tu|tü)$/, label: "past (-di)" },
+      { re: /(miş|mış|muş|müş)$/, label: "reported past (-miş)" },
+      { re: /(mek|mak)$/, label: "infinitive (-mek)" },
+      { re: /(la|le|yla|yle)$/, label: "with/by (-le/-la)" },
+      { re: /(sız|siz|suz|süz)$/, label: "without (-siz)" },
+      { re: /(lı|li|lu|lü)$/, label: "with/from (-li)" },
+      { re: /(ki)$/, label: "that/which (-ki)" },
+      { re: /(yi|yı|yu|yü|i|ı|u|ü)$/, label: "the [obj] (-i)" },
+      { re: /(ye|ya|e|a)$/, label: "to (-e/-a)" }
+    ];
+
+    function findTurkishRootAndAnatomy(word) {
+      const clean = normalizeTrKey(word);
+      if (!clean || clean.includes(" ")) return null;
+      const direct = vocabData.find(c => normalizeTrKey(c.tr) === clean);
+      if (direct) return { card: direct, root: direct.tr, parts: [] };
+
+      if (typeof VERB_LAB_DATA !== "undefined") {
+        for (const v of VERB_LAB_DATA) {
+          if (normalizeTrKey(v.inf) === clean || normalizeTrKey(v.stem) === clean) {
+            return { card: { tr: v.inf, en: v.en, ph: v.inf, exTr: "", exEn: "" }, root: v.inf, parts: [] };
+          }
+        }
+      }
+
+      let stem = clean;
+      const parts = [];
+      for (let step = 0; step < 3; step++) {
+        let stripped = false;
+        for (const rule of TR_SUFFIX_RULES) {
+          const m = stem.match(rule.re);
+          if (m && stem.length - m[0].length >= 2) {
+            const candidate = stem.slice(0, stem.length - m[0].length);
+            parts.unshift({ suf: "-" + m[0], label: rule.label });
+            stem = candidate;
+            stripped = true;
+            const variants = [stem];
+            if (stem.endsWith("b")) variants.push(stem.slice(0, -1) + "p");
+            if (stem.endsWith("d")) variants.push(stem.slice(0, -1) + "t");
+            if (stem.endsWith("c")) variants.push(stem.slice(0, -1) + "ç");
+            if (stem.endsWith("ğ")) variants.push(stem.slice(0, -1) + "k");
+            if (stem.endsWith("y")) variants.push(stem.slice(0, -1));
+            for (const v of variants) {
+              const hit = vocabData.find(c => {
+                const ct = normalizeTrKey(c.tr);
+                return ct === v || ct === v + "mek" || ct === v + "mak";
+              });
+              if (hit) return { card: hit, root: hit.tr, parts };
+              if (typeof VERB_LAB_DATA !== "undefined") {
+                const vHit = VERB_LAB_DATA.find(vb => normalizeTrKey(vb.stem) === v || normalizeTrKey(vb.inf) === v + "mek" || normalizeTrKey(vb.inf) === v + "mak");
+                if (vHit) return { card: { tr: vHit.inf, en: vHit.en, ph: vHit.inf, exTr: "", exEn: "" }, root: vHit.inf, parts };
+              }
+            }
+            break;
+          }
+        }
+        if (!stripped) break;
+      }
+      if (parts.length > 0 && stem.length >= 2) return { card: null, root: stem, parts };
+      return null;
+    }
+
+    function saveTrHistory(src, out, dir) {
+      if (!src || !out) return;
+      const key = normalizeTrKey(src);
+      trHistory = trHistory.filter(h => normalizeTrKey(h.src) !== key);
+      trHistory.unshift({ src: src.trim(), out: out.trim(), dir });
+      if (trHistory.length > 8) trHistory = trHistory.slice(0, 8);
+      try { localStorage.setItem("tp_tr_history", JSON.stringify(trHistory)); } catch (_) {}
+      renderTrHistory();
+    }
+
+    function renderTrHistory() {
+      const wrap = document.getElementById("tr-history-wrap");
+      const box = document.getElementById("tr-history-box");
+      if (!wrap || !box) return;
+      if (!trHistory.length) { wrap.classList.add("hidden"); return; }
+      wrap.classList.remove("hidden");
+      box.innerHTML = trHistory.map((h, i) => {
+        const trWord = h.dir === "en-tr" ? h.out : h.src;
+        const enWord = h.dir === "en-tr" ? h.src : h.out;
+        return `<div class="flex items-center justify-between gap-2 bg-white/90 border border-[#e6e3da] px-3 py-1.5 rounded-xl">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-[#232433] truncate">${trWord}</div>
+            <div class="text-[10px] text-slate-500 truncate">${enWord}</div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button data-hist-aud="${i}" type="button" class="px-2 py-1 rounded-full bg-[#f4eff9] text-[#5b34cd] text-[10px] font-extrabold">🔊</button>
+            <button data-hist-add="${i}" type="button" class="px-2 py-1 rounded-full bg-[#eef6ef] text-[#232433] text-[10px] font-extrabold">+ Deck</button>
+          </div>
+        </div>`;
+      }).join("");
+      box.querySelectorAll("[data-hist-aud]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = trHistory[Number(btn.dataset.histAud)];
+          if (item) speakTurkish(item.dir === "en-tr" ? item.out : item.src);
+        });
+      });
+      box.querySelectorAll("[data-hist-add]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = trHistory[Number(btn.dataset.histAdd)];
+          if (!item) return;
+          const trW = item.dir === "en-tr" ? item.out : item.src;
+          const enW = item.dir === "en-tr" ? item.src : item.out;
+          addCustomWord(trW, enW, "", trW);
+        });
+      });
+    }
+
+    function hideSelectionTranslateBar() {
+      const bar = document.getElementById("sel-translate-bar");
+      if (bar) bar.classList.add("hidden");
+    }
+
+    async function showSelectionTranslateBar(rawText, forcedDir) {
+      const text = (rawText || "").replace(/\s+/g, " ").trim();
+      if (!text || text.length < 1 || text.length > 180) return;
+
+      const bar = document.getElementById("sel-translate-bar");
+      const dirBadge = document.getElementById("sel-tr-dir-badge");
+      const srcEl = document.getElementById("sel-tr-source");
+      const rootBadge = document.getElementById("sel-tr-root-badge");
+      const meanEl = document.getElementById("sel-tr-meaning");
+      const phEl = document.getElementById("sel-tr-ph");
+      const anatEl = document.getElementById("sel-tr-anatomy");
+      const exWrap = document.getElementById("sel-tr-example");
+      const exText = document.getElementById("sel-tr-example-text");
+      if (!bar) return;
+
+      selCurrentText = text;
+      selCurrentDir = forcedDir || (looksLikeTurkish(text) ? "tr-en" : "en-tr");
+      selCurrentMeaning = "";
+      selCurrentExTr = "";
+
+      dirBadge.textContent = selCurrentDir === "tr-en" ? "TR → EN" : "EN → TR";
+      srcEl.textContent = text;
+      rootBadge.classList.add("hidden");
+      anatEl.classList.add("hidden");
+      exWrap.classList.add("hidden");
+      phEl.textContent = "";
+      meanEl.textContent = "Translating…";
+      bar.classList.remove("hidden");
+
+      const clean = normalizeTrKey(text);
+
+      let localCard = null;
+      let rootInfo = null;
+      if (selCurrentDir === "tr-en") {
+        localCard = vocabData.find(c => normalizeTrKey(c.tr) === clean);
+        if (!localCard) {
+          rootInfo = findTurkishRootAndAnatomy(text);
+          if (rootInfo && rootInfo.card) localCard = rootInfo.card;
+        }
+      } else {
+        localCard = vocabData.find(c => normalizeTrKey(c.en) === clean || normalizeTrKey(c.en).split(/[\/,]/).some(p => p.trim() === clean));
+      }
+
+      if (rootInfo && rootInfo.parts && rootInfo.parts.length) {
+        anatEl.innerHTML = `<strong>🧩 Anatomy:</strong> ${rootInfo.root} ${rootInfo.parts.map(p => `+ <span class="text-[#5b34cd]">${p.suf}</span> (${p.label})`).join(" ")}`;
+        anatEl.classList.remove("hidden");
+      }
+
+      if (localCard) {
+        const out = selCurrentDir === "tr-en" ? localCard.en : localCard.tr;
+        selCurrentMeaning = out;
+        meanEl.textContent = out;
+        phEl.textContent = localCard.ph ? `/${localCard.ph}/ · ${localCard.level || "Course"}` : "";
+        if (rootInfo && rootInfo.root && normalizeTrKey(rootInfo.root) !== clean) {
+          rootBadge.textContent = `Root: ${rootInfo.root}`;
+          rootBadge.classList.remove("hidden");
+        }
+        if (localCard.exTr) {
+          selCurrentExTr = localCard.exTr;
+          exText.innerHTML = `<strong class="text-[#232433]">${localCard.exTr}</strong> — ${localCard.exEn || ""}`;
+          exWrap.classList.remove("hidden");
+        }
+        saveTrHistory(text, out, selCurrentDir);
+        return;
+      }
+
+      const cacheKey = selCurrentDir + "|" + clean;
+      if (selTranslateCache[cacheKey]) {
+        selCurrentMeaning = selTranslateCache[cacheKey];
+        meanEl.textContent = selCurrentMeaning;
+        phEl.textContent = "🌐 Live Translation";
+        saveTrHistory(text, selCurrentMeaning, selCurrentDir);
+        return;
+      }
+
+      const pair = selCurrentDir === "en-tr" ? "en|tr" : "tr|en";
+      try {
+        const resp = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${pair}`);
+        const json = await resp.json();
+        const out = (json && json.responseData && json.responseData.translatedText) ? json.responseData.translatedText.trim() : "";
+        if (selCurrentText !== text) return;
+        if (out) {
+          selTranslateCache[cacheKey] = out;
+          selCurrentMeaning = out;
+          meanEl.textContent = out;
+          phEl.textContent = "🌐 Live Translation";
+          saveTrHistory(text, out, selCurrentDir);
+        } else {
+          meanEl.textContent = "No translation found — tap ↗ Full";
+        }
+      } catch (_) {
+        if (selCurrentText !== text) return;
+        const partial = vocabData.find(c => normalizeTrKey(c.tr).includes(clean) || normalizeTrKey(c.en).includes(clean));
+        if (partial) {
+          selCurrentMeaning = selCurrentDir === "tr-en" ? partial.en : partial.tr;
+          meanEl.textContent = `${selCurrentMeaning} (closest: ${partial.tr})`;
+          phEl.textContent = "Offline closest match";
+        } else {
+          meanEl.textContent = "Offline — connect for live phrase translation";
+        }
+      }
+    }
+
+    function extractWordAtPoint(x, y, targetEl) {
+      let range = null;
+      if (typeof x === "number" && typeof y === "number") {
+        if (document.caretRangeFromPoint) {
+          try { range = document.caretRangeFromPoint(x, y); } catch (_) {}
+        } else if (document.caretPositionFromPoint) {
+          try {
+            const pos = document.caretPositionFromPoint(x, y);
+            if (pos) {
+              range = document.createRange();
+              range.setStart(pos.offsetNode, pos.offset);
+              range.setEnd(pos.offsetNode, pos.offset);
+            }
+          } catch (_) {}
+        }
+      }
+      if (range && range.startContainer && range.startContainer.nodeType === 3) {
+        const txt = range.startContainer.textContent || "";
+        const off = range.startOffset;
+        const isWordChar = ch => /[a-zA-ZçğıöşüÇĞİÖŞÜ'-]/.test(ch);
+        let s = off, e = off;
+        while (s > 0 && isWordChar(txt[s - 1])) s--;
+        while (e < txt.length && isWordChar(txt[e])) e++;
+        const w = txt.slice(s, e).replace(/^['-]+|['-]+$/g, "").trim();
+        if (w) return w;
+      }
+      // Fallback if tapped element contains a short single word or phrase (e.g., mobile Safari without caretRange)
+      if (targetEl && targetEl.childNodes && targetEl.childNodes.length === 1 && targetEl.childNodes[0].nodeType === 3) {
+        const raw = (targetEl.textContent || "").trim();
+        if (raw.length >= 2 && raw.length <= 60) return raw;
+      }
+      return "";
+    }
+
+    function handleGlobalSelection() {
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (!sel || sel.isCollapsed) return;
+      const str = (sel.toString() || "").replace(/\s+/g, " ").trim();
+      if (!str || str.length > 180) return;
+      const mainEl = document.getElementById("app-main") || document.querySelector("main") || document.body;
+      const anchor = sel.anchorNode;
+      if (anchor && mainEl && mainEl.contains && !mainEl.contains(anchor)) return;
+      const parentEl = anchor && (anchor.nodeType === 1 ? anchor : anchor.parentElement);
+      if (parentEl && parentEl.closest && parentEl.closest("input, textarea, #sel-translate-bar, #translate-sheet-overlay")) return;
+      showSelectionTranslateBar(str);
+    }
+
+    function applyCardDirectionUI() {
+      const btn = document.getElementById("card-dir-toggle");
+      if (btn) btn.textContent = cardReverseMode ? "EN → TR" : "TR → EN";
+      const c = (typeof activeCards !== "undefined" && activeCards[cardIdx]) ? activeCards[cardIdx] : null;
+      if (!c) return;
+      if (cardReverseMode) {
+        const fw = document.getElementById("front-word");
+        const fp = document.getElementById("front-phonetic");
+        const fn = document.getElementById("front-native-text");
+        const bm = document.getElementById("back-meaning");
+        if (fw) fw.textContent = c.en;
+        if (fp) fp.textContent = "Say it in Turkish, then tap to flip";
+        if (fn) fn.textContent = "Active recall mode — tap card to reveal Turkish & audio";
+        if (bm) bm.textContent = c.tr;
+      }
+    }
+
+    if (typeof renderCard === "function") {
+      const _origRenderCardV14 = renderCard;
+      renderCard = function() {
+        _origRenderCardV14();
+        applyCardDirectionUI();
+      };
+    }
+
+    const SENTENCE_STUDIO_DATA = [
+      { cat: "Café", en: "Can I get a medium-sweet Turkish coffee, please?", tr: "Orta şekerli bir Türk kahvesi alabilir miyim lütfen", hint: "Start with 'Orta şekerli' (medium-sweet) + 'alabilir miyim' (can I get).", tip: "In Turkish, adjectives come before the noun, and the verb/question goes at the very end." },
+      { cat: "Taxi", en: "Please stop on the right, I'll get off here.", tr: "Lütfen sağda durun burada ineceğim", hint: "sağda = on the right, durun = stop, ineceğim = I will get off.", tip: "Future tense '-ecek' softens k→ğ before '-im' (ineceğim)." },
+      { cat: "Business", en: "Let's review the project schedule tomorrow morning.", tr: "Yarın sabah proje takvimini gözden geçirelim", hint: "gözden geçirelim = let's review.", tip: "'takvimini' has the specific object suffix '-i' because it's a specific schedule." },
+      { cat: "Dining", en: "Excuse me, could we have the bill?", tr: "Pardon hesabı alabilir miyiz", hint: "hesap → hesabı (p softens to b).", tip: "Using '-bilir miyiz' (can we) is warm and polite in Istanbul restaurants." },
+      { cat: "Shopping", en: "Is there any discount if I pay by card?", tr: "Kartla ödersem indirim var mı", hint: "kartla = by card, ödersem = if I pay.", tip: "'-se/-sa' is the conditional 'if' suffix." },
+      { cat: "Daily", en: "I am learning Turkish every day.", tr: "Her gün Türkçe öğreniyorum", hint: "her gün = every day, öğreniyorum = I am learning.", tip: "Time expressions like 'Her gün' usually sit right at the start." },
+      { cat: "Travel", en: "Which metro line goes to Taksim?", tr: "Taksim'e hangi metro hattı gidiyor", hint: "Taksim'e = to Taksim, hangi = which.", tip: "Proper nouns take an apostrophe before case suffixes: Taksim'e." },
+      { cat: "Hotel", en: "My room key is not working.", tr: "Oda anahtarım çalışmıyor", hint: "anahtarım = my key, çalışmıyor = is not working.", tip: "Negative present uses '-mı/-mi/-mu/-mü' before '-yor'." },
+      { cat: "Business", en: "I will send the updated report this afternoon.", tr: "Güncel raporu bu öğleden sonra göndereceğim", hint: "güncel = updated/current, göndereceğim = I will send.", tip: "The verb 'göndereceğim' always anchors the end of the sentence." },
+      { cat: "Social", en: "What are you doing this weekend?", tr: "Bu hafta sonu ne yapıyorsun", hint: "hafta sonu = weekend, ne yapıyorsun = what are you doing.", tip: "Question words like 'ne' sit right before the verb." },
+      { cat: "Pharmacy", en: "I have a headache, what do you recommend?", tr: "Başım ağrıyor ne önerirsiniz", hint: "başım = my head, ağrıyor = hurts, önerirsiniz = do you recommend.", tip: "Use polite 'siz' form ('önerirsiniz') with pharmacists and staff." },
+      { cat: "Directions", en: "Is the ferry pier far from here?", tr: "Vapur iskelesi buradan uzak mı", hint: "buradan = from here, uzak mı = is it far?", tip: "Back vowel 'a' in 'uzak' pairs with question particle 'mı'." },
+      { cat: "Business", en: "We need to finalize the contract by Friday.", tr: "Sözleşmeyi cumaya kadar bitirmemiz gerekiyor", hint: "sözleşmeyi = the contract, cumaya kadar = by Friday.", tip: "'-memiz gerekiyor' means 'we need to'." },
+      { cat: "Dining", en: "I don't eat meat, do you have vegetarian options?", tr: "Et yemiyorum vejetaryen seçenekleriniz var mı", hint: "et yemiyorum = I don't eat meat, seçenekleriniz = your options.", tip: "'-ler-iniz' stacks plural + polite 'your'." },
+      { cat: "Airport", en: "Where is the passport control gate?", tr: "Pasaport kontrol kapısı nerede", hint: "kapısı = its gate, nerede = where.", tip: "Noun compounds like 'kontrol kapısı' take '-sı' on the second noun." },
+      { cat: "Daily", en: "Sorry I'm late, the traffic was very heavy.", tr: "Geç kaldığım için özür dilerim trafik çok yoğundu", hint: "geç kaldığım için = because I was late, yoğundu = was heavy.", tip: "'-dığım için' is the everyday way to say 'because I...'." },
+      { cat: "Phone", en: "Can I call you back in ten minutes?", tr: "Seni on dakika sonra geri arayabilir miyim", hint: "on dakika sonra = in ten minutes, geri aramak = to call back.", tip: "'Seni' is the direct object form of 'sen' (you)." },
+      { cat: "Business", en: "Could you share the meeting notes by email?", tr: "Toplantı notlarını e-posta ile paylaşabilir misiniz", hint: "toplantı notlarını = meeting notes, paylaşabilir misiniz = could you share.", tip: "Polite requests use '-ebilir misiniz?'." },
+      { cat: "Social", en: "It was so nice meeting you!", tr: "Sizinle tanıştığıma çok memnun oldum", hint: "sizinle = with you, memnun oldum = I was pleased.", tip: "One of the warmest, most natural Turkish expressions." },
+      { cat: "Travel", en: "How long does it take to get to the airport?", tr: "Havalimanına gitmek ne kadar sürer", hint: "havalimanına = to the airport, ne kadar sürer = how long does it take.", tip: "'ne kadar sürer?' works for any trip, wait, or task duration." }
+    ];
+
+    let sbIdx = 0;
+    let sbSelectedWords = [];
+    let sbTiles = [];
+
+    function openSentenceStudio() {
+      const sheet = document.getElementById("tools-sheet-overlay");
+      if (sheet) sheet.classList.add("hidden");
+      if (typeof switchTab === "function") switchTab("sentences");
+      renderSentenceStudio();
+    }
+
+    function renderSentenceStudio() {
+      const item = SENTENCE_STUDIO_DATA[sbIdx];
+      if (!item) return;
+      sbSelectedWords = [];
+      const words = item.tr.split(" ");
+      sbTiles = words.map((w, i) => ({ w, id: i, used: false }));
+      for (let i = sbTiles.length - 1; i > 0; i--) {
+        const j = (i * 7 + sbIdx * 3 + 5) % (i + 1);
+        [sbTiles[i], sbTiles[j]] = [sbTiles[j], sbTiles[i]];
+      }
+      document.getElementById("sb-progress-pill").textContent = `${sbIdx + 1} / ${SENTENCE_STUDIO_DATA.length}`;
+      document.getElementById("sb-cat-badge").textContent = item.cat;
+      document.getElementById("sb-prompt-en").textContent = item.en;
+      const hintBox = document.getElementById("sb-hint-box");
+      hintBox.textContent = "💡 " + item.hint;
+      hintBox.classList.add("hidden");
+      document.getElementById("sb-type-input").value = "";
+      document.getElementById("sb-feedback").classList.add("hidden");
+      renderSbTrayAndBank();
+    }
+
+    function renderSbTrayAndBank() {
+      const tray = document.getElementById("sb-answer-tray");
+      const bank = document.getElementById("sb-tile-bank");
+      if (!tray || !bank) return;
+      if (!sbSelectedWords.length) {
+        tray.innerHTML = `<span class="text-[11px] text-slate-400 font-semibold">Tap Turkish words below in order…</span>`;
+      } else {
+        tray.innerHTML = sbSelectedWords.map((t, pos) =>
+          `<button data-sb-rm="${pos}" type="button" class="sb-tile !bg-[#f4eff9] !border-[#5b34cd] !text-[#5b34cd]">${t.w}</button>`
+        ).join("");
+        tray.querySelectorAll("[data-sb-rm]").forEach(b => {
+          b.addEventListener("click", () => {
+            const pos = Number(b.dataset.sbRm);
+            const removed = sbSelectedWords.splice(pos, 1)[0];
+            if (removed) {
+              const orig = sbTiles.find(x => x.id === removed.id);
+              if (orig) orig.used = false;
+            }
+            document.getElementById("sb-type-input").value = sbSelectedWords.map(x => x.w).join(" ");
+            renderSbTrayAndBank();
+          });
+        });
+      }
+      bank.innerHTML = sbTiles.map(t =>
+        `<button data-sb-add="${t.id}" type="button" class="sb-tile ${t.used ? "used" : ""}">${t.w}</button>`
+      ).join("");
+      bank.querySelectorAll("[data-sb-add]").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = Number(b.dataset.sbAdd);
+          const tile = sbTiles.find(x => x.id === id);
+          if (!tile || tile.used) return;
+          tile.used = true;
+          sbSelectedWords.push(tile);
+          document.getElementById("sb-type-input").value = sbSelectedWords.map(x => x.w).join(" ");
+          renderSbTrayAndBank();
+        });
+      });
+    }
+
+    function checkSentenceStudio() {
+      const item = SENTENCE_STUDIO_DATA[sbIdx];
+      if (!item) return;
+      const typed = (document.getElementById("sb-type-input").value || "").trim();
+      const attempt = typed || sbSelectedWords.map(x => x.w).join(" ");
+      if (!attempt) { showToast("Tap some tiles or type your sentence first"); return; }
+      const norm = s => normalizeTrKey(s).replace(/['’]/g, "");
+      const ok = norm(attempt) === norm(item.tr);
+      const fb = document.getElementById("sb-feedback");
+      fb.classList.remove("hidden");
+      if (ok) {
+        fb.className = "rounded-2xl p-3 text-xs space-y-1.5 border bg-[#eef6ef] border-[#99d0be] text-[#232433]";
+        fb.innerHTML = `<div class="font-extrabold text-[#2e6b53]">✅ Spot on! (+15 XP)</div><div class="font-bold">${item.tr}</div><div class="text-[11px] text-slate-600">${item.tip}</div>`;
+        if (typeof addXP === "function") addXP(15);
+        speakTurkish(item.tr);
+      } else {
+        fb.className = "rounded-2xl p-3 text-xs space-y-1.5 border bg-[#fff4f5] border-[#f6c9ce] text-[#232433]";
+        fb.innerHTML = `<div class="font-extrabold text-[#b42336]">Almost! Natural Turkish order:</div><div class="font-bold text-[#5b34cd]">${item.tr}</div><div class="text-[11px] text-slate-600">${item.tip}</div>`;
+        speakTurkish(item.tr);
+      }
+    }
+
+    function initV14() {
+      updateTapWordUI();
+      renderTrHistory();
+      applyCardDirectionUI();
+
+      const tapBtn = document.getElementById("toggle-tap-word-btn");
+      if (tapBtn) tapBtn.addEventListener("click", toggleTapWordMode);
+
+      const dirBtn = document.getElementById("card-dir-toggle");
+      if (dirBtn) dirBtn.addEventListener("click", () => {
+        cardReverseMode = !cardReverseMode;
+        try { localStorage.setItem("tp_card_reverse", cardReverseMode ? "1" : "0"); } catch (_) {}
+        if (typeof renderCard === "function") renderCard();
+        showToast(cardReverseMode ? "Active Recall: EN → TR" : "Standard: TR → EN");
+      });
+
+      // Highlight/Selection-to-Translate anywhere in #app-main (mouse + touch + iOS selection handles)
+      const triggerSel = () => {
+        clearTimeout(selDebounceTimer);
+        selDebounceTimer = setTimeout(handleGlobalSelection, 140);
+      };
+      document.addEventListener("mouseup", triggerSel);
+      document.addEventListener("touchend", triggerSel);
+      document.addEventListener("selectionchange", () => {
+        clearTimeout(selDebounceTimer);
+        selDebounceTimer = setTimeout(handleGlobalSelection, 260);
+      });
+
+      // Tap-any-word anywhere inside #app-main
+      const mainEl = document.getElementById("app-main") || document.querySelector("main") || document.body;
+      if (mainEl) {
+        mainEl.addEventListener("click", (e) => {
+          if (!tapWordMode) return;
+          if (e.target && e.target.closest && e.target.closest("button, a, input, textarea, select, label, [role='button'], .home-tile, .sb-tile")) return;
+          const sel = window.getSelection ? window.getSelection() : null;
+          if (sel && !sel.isCollapsed) return;
+          const w = extractWordAtPoint(e.clientX, e.clientY, e.target);
+          if (w && w.length >= 2) {
+            // If user tapped a word on the flashcard face while Tap-Word is on, prevent flipping so they can read the translation
+            if (e.target && e.target.closest && e.target.closest("#flashcard")) {
+              e.stopPropagation();
+            }
+            showSelectionTranslateBar(w);
+          }
+        }, true);
+
+        mainEl.addEventListener("dblclick", (e) => {
+          if (e.target && e.target.closest && e.target.closest("button, input, textarea, select")) return;
+          const w = extractWordAtPoint(e.clientX, e.clientY, e.target);
+          if (w && w.length >= 2) showSelectionTranslateBar(w);
+        });
+      }
+
+      // Floating Translate Popover Controls
+      const selClose = document.getElementById("sel-tr-close");
+      if (selClose) selClose.addEventListener("click", hideSelectionTranslateBar);
+
+      const selPlay = document.getElementById("sel-tr-play");
+      if (selPlay) selPlay.addEventListener("click", () => {
+        const toSpeak = selCurrentDir === "en-tr" ? (selCurrentMeaning || selCurrentText) : selCurrentText;
+        if (toSpeak) speakTurkish(toSpeak);
+      });
+
+      const selSlow = document.getElementById("sel-tr-slow");
+      if (selSlow) selSlow.addEventListener("click", () => {
+        const toSpeak = selCurrentDir === "en-tr" ? (selCurrentMeaning || selCurrentText) : selCurrentText;
+        if (toSpeak) speakTurkish(toSpeak, 0.7);
+      });
+
+      const selFlip = document.getElementById("sel-tr-flip");
+      if (selFlip) selFlip.addEventListener("click", () => {
+        if (!selCurrentText) return;
+        showSelectionTranslateBar(selCurrentText, selCurrentDir === "tr-en" ? "en-tr" : "tr-en");
+      });
+
+      const selSave = document.getElementById("sel-tr-save");
+      if (selSave) selSave.addEventListener("click", () => {
+        if (!selCurrentText || !selCurrentMeaning) { showToast("Wait for translation first"); return; }
+        const trW = selCurrentDir === "en-tr" ? selCurrentMeaning : selCurrentText;
+        const enW = selCurrentDir === "en-tr" ? selCurrentText : selCurrentMeaning;
+        addCustomWord(trW, enW, "", selCurrentExTr || trW);
+      });
+
+      const selExAud = document.getElementById("sel-tr-ex-aud");
+      if (selExAud) selExAud.addEventListener("click", () => {
+        if (selCurrentExTr) speakTurkish(selCurrentExTr);
+      });
+
+      const selOpenFull = document.getElementById("sel-tr-open-full");
+      if (selOpenFull) selOpenFull.addEventListener("click", () => {
+        const txt = selCurrentText;
+        hideSelectionTranslateBar();
+        if (typeof openTranslateSheet === "function") openTranslateSheet();
+        const inp = document.getElementById("tr-input");
+        if (inp && txt) {
+          inp.value = txt;
+          inp.dispatchEvent(new Event("input", { bubbles: true }));
+          const goBtn = document.getElementById("tr-go-btn");
+          if (goBtn) goBtn.click();
+        }
+      });
+
+      const histClear = document.getElementById("tr-history-clear");
+      if (histClear) histClear.addEventListener("click", () => {
+        trHistory = [];
+        try { localStorage.removeItem("tp_tr_history"); } catch (_) {}
+        renderTrHistory();
+      });
+
+      // Sentence Builder Studio Listeners
+      const sbLaunch = document.getElementById("ql-sentences-btn");
+      if (sbLaunch) sbLaunch.addEventListener("click", openSentenceStudio);
+
+      const sbHint = document.getElementById("sb-hint-btn");
+      if (sbHint) sbHint.addEventListener("click", () => {
+        const hb = document.getElementById("sb-hint-box");
+        if (hb) hb.classList.toggle("hidden");
+      });
+
+      const sbClear = document.getElementById("sb-clear-btn");
+      if (sbClear) sbClear.addEventListener("click", () => {
+        sbSelectedWords = [];
+        sbTiles.forEach(t => t.used = false);
+        document.getElementById("sb-type-input").value = "";
+        renderSbTrayAndBank();
+      });
+
+      const sbCheck = document.getElementById("sb-check-btn");
+      if (sbCheck) sbCheck.addEventListener("click", checkSentenceStudio);
+
+      const sbAud = document.getElementById("sb-audio-btn");
+      if (sbAud) sbAud.addEventListener("click", () => {
+        const item = SENTENCE_STUDIO_DATA[sbIdx];
+        if (item) speakTurkish(item.tr);
+      });
+
+      const sbNext = document.getElementById("sb-next-btn");
+      if (sbNext) sbNext.addEventListener("click", () => {
+        sbIdx = (sbIdx + 1) % SENTENCE_STUDIO_DATA.length;
+        renderSentenceStudio();
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initV14);
+    } else {
+      initV14();
+    }
+
   </script>
 </body>
 </html>
