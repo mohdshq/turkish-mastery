@@ -5862,23 +5862,17 @@
         selDebounceTimer = setTimeout(handleGlobalSelection, 260);
       });
 
-      // Tap-any-word anywhere inside #app-main
+      // Tap-any-word anywhere inside #app-main (never blocks flashcard flipping or clickable cards)
       const mainEl = document.getElementById("app-main") || document.querySelector("main") || document.body;
       if (mainEl) {
         mainEl.addEventListener("click", (e) => {
           if (!tapWordMode) return;
-          if (e.target && e.target.closest && e.target.closest("button, a, input, textarea, select, label, [role='button'], .home-tile, .sb-tile")) return;
+          if (e.target && e.target.closest && e.target.closest("button, a, input, textarea, select, label, [role='button'], #flashcard, .card-inner, .home-tile, .sb-tile, [data-go], [data-tab], .cursor-pointer")) return;
           const sel = window.getSelection ? window.getSelection() : null;
           if (sel && !sel.isCollapsed) return;
           const w = extractWordAtPoint(e.clientX, e.clientY, e.target);
-          if (w && w.length >= 2) {
-            // If user tapped a word on the flashcard face while Tap-Word is on, prevent flipping so they can read the translation
-            if (e.target && e.target.closest && e.target.closest("#flashcard")) {
-              e.stopPropagation();
-            }
-            showSelectionTranslateBar(w);
-          }
-        }, true);
+          if (w && w.length >= 2) showSelectionTranslateBar(w);
+        });
 
         mainEl.addEventListener("dblclick", (e) => {
           if (e.target && e.target.closest && e.target.closest("button, input, textarea, select")) return;
